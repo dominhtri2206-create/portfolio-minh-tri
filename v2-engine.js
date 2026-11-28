@@ -62,7 +62,16 @@
           'err.desc': 'Đường dẫn có thể đã thay đổi sau khi nâng cấp cấu trúc đa trang. Hãy quay về Trang chủ hoặc khám phá các mục bên dưới nhé!',
           'err.btn_home': 'Về Trang chủ',
           'err.btn_projects': 'Xem Dự án',
-          'err.btn_contact': 'Liên hệ ngay'
+          'err.btn_contact': 'Liên hệ ngay',
+          'testi.tag': 'Góc nhìn khách quan',
+          'testi.title': 'Đánh Giá & Nhận Xét Thực Tế',
+          'testi.sub': 'Ghi nhận từ giảng viên chuyên môn, cộng sự Ban Điều Hành CLB và các thành viên đồng hành trong dự án thực chiến.',
+          'hr.quick_label': 'Điền nhanh 1 chạm:',
+          'hr.chip_intern': 'Mời phỏng vấn Thực tập',
+          'hr.chip_proj': 'Hợp tác Dự án / Video',
+          'hr.chip_ai': 'Trao đổi AI Agent',
+          'hr.btn_summary': 'Tóm tắt 1 trang'
+
         });
         Object.assign(translations.en, {
           'v2.nav_awards': 'Awards',
@@ -125,7 +134,16 @@
           'err.desc': 'The link you followed may have moved during our multi-page upgrade. Head back home or explore key chapters below!',
           'err.btn_home': 'Back to Home',
           'err.btn_projects': 'View Projects',
-          'err.btn_contact': 'Contact Me'
+          'err.btn_contact': 'Contact Me',
+          'testi.tag': 'Endorsements',
+          'testi.title': ' Mentor & Peer Feedback',
+          'testi.sub': 'Perspectives from faculty mentors, BBE executive board peers, and project teammates.',
+          'hr.quick_label': '1-Click Quick Fill:',
+          'hr.chip_intern': 'Internship Interview',
+          'hr.chip_proj': 'Project / Video Collab',
+          'hr.chip_ai': 'AI Agent Workflow',
+          'hr.btn_summary': '1-Page Summary'
+
         });
         // Re-apply active language so newly registered v2 keys render immediately!
         if (typeof applyLanguage === 'function' && typeof currentLang !== 'undefined') {
@@ -290,11 +308,15 @@
                   ${tags.map(t => `<span>${t}</span>`).join('')}
                 </div>
 
-                <div class="project-v2-footer">
+                <div class="project-v2-footer project-v2-footer-dual">
                   <button type="button" class="btn-keynote-card" onclick="openProjectModal(${p.id})">
-                    <span>${isEn ? 'Explore Case Study' : 'Xem chi tiết Case Study'}</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>${isEn ? 'Quick View' : 'Xem tóm tắt'}</span>
+                    <i class="fa-solid fa-expand"></i>
                   </button>
+                  <a href="${(p.customPageUrl && p.customPageUrl.trim()) ? p.customPageUrl.trim() : ('case-study.html?id=' + p.id)}" class="btn-case-page-link" title="${isEn ? 'Open dedicated Case Study page' : 'Mở trang riêng chuyên sâu của dự án'}">
+                    <span>${isEn ? 'Full Page' : 'Trang riêng'}</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </a>
                 </div>
               </div>
             </article>
@@ -364,6 +386,7 @@
         s = s.replace(/\.html$/, '');
         if (!s || s === 'index') return 'index';
         if (s === 'certificates') return 'awards';
+        if (s === 'case-study') return 'projects';
         return s;
       }
 
@@ -578,7 +601,26 @@
         const origRenderHeroDynamic = window.renderHeroDynamic;
         window.renderHeroDynamic = function () {
           origRenderHeroDynamic.apply(this, arguments);
-          initHeroCarousel();
+          
+      const _origOpenProjModal = window.openProjectModal;
+      if (typeof _origOpenProjModal === 'function') {
+        window.openProjectModal = function (projectId) {
+          _origOpenProjModal(projectId);
+          const actionsBar = document.querySelector('#project-modal .modal-actions');
+          if (actionsBar && !actionsBar.querySelector('.modal-dedicated-cs-btn')) {
+            const proj = (portfolioData && portfolioData.projects || []).find(x => x.id == projectId);
+            const targetHref = (proj && proj.customPageUrl && proj.customPageUrl.trim()) ? proj.customPageUrl.trim() : ('case-study.html?id=' + projectId);
+            const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+            const fullBtn = document.createElement('a');
+            fullBtn.href = targetHref;
+            fullBtn.className = 'btn btn-primary btn-sm modal-dedicated-cs-btn';
+            fullBtn.innerHTML = `<i class="fa-solid fa-up-right-and-down-left-from-center"></i> <span>${isEn ? 'Open Full Case Study Page' : 'Mở Trang Riêng Dự Án'}</span>`;
+            actionsBar.insertBefore(fullBtn, actionsBar.firstChild);
+          }
+        };
+      }
+
+        initHeroCarousel();
         };
       }
 
@@ -1173,6 +1215,7 @@
             { icon: 'fa-solid fa-layer-group', title: en ? 'Featured Case Studies' : 'Dự án tiêu biểu & Case Studies', sub: 'TikTok 120K+ • SEO +250% • IMC', tag: en ? 'Page' : 'Trang', href: 'projects.html' },
             { icon: 'fa-solid fa-trophy', title: en ? 'Awards & Verified Certificates' : 'Giải thưởng & Chứng chỉ quốc tế', sub: en ? 'Startup Runner-Up • MOS Excel' : 'Á Quân Khởi Nghiệp • Bằng gốc MOS', tag: en ? 'Page' : 'Trang', href: 'awards.html' },
             { icon: 'fa-solid fa-paper-plane', title: en ? 'Contact & Collaborate' : 'Liên hệ & Hợp tác ngay', sub: 'contact@dominhtri.id.vn • 0934 454 099', tag: en ? 'Page' : 'Trang', href: 'contact.html' },
+            { icon: 'fa-solid fa-bolt', title: en ? '1-Page Executive Summary (HR Quick View / Print A4)' : 'Xem Tóm Tắt Hồ Sơ 1 Trang (HR View / In A4)', sub: en ? 'Live data summary' : 'Tổng hợp nhanh toàn bộ năng lực trên 1 trang', tag: 'HR', run: () => window.openHrSummaryModal && window.openHrSummaryModal() },
             { icon: 'fa-solid fa-file-pdf', title: en ? 'Preview / Download Resume (PDF)' : 'Xem / Tải bản CV chuẩn ATS (PDF)', sub: 'CV_DoMinhTri.pdf', tag: 'Action', run: () => { if (window.innerWidth > 768) openCvPreviewModal(); else window.open('CV_DoMinhTri.pdf', '_blank'); } },
             { icon: 'fa-solid fa-qrcode', title: en ? 'Open Digital QR Business Card (.vcf)' : 'Mở Danh thiếp Mã QR & Lưu danh bạ (.vcf)', sub: 'vCard QR Code', tag: 'Action', run: () => openBusinessCardModal() },
             { icon: 'fa-solid fa-wand-magic-sparkles', title: en ? 'Ask Eric AI Assistant' : 'Trò chuyện cùng Trợ lý Eric AI', sub: en ? 'Instant Q&A' : 'Hỏi nhanh hồ sơ hoặc tám vui', tag: 'AI', run: () => { const p = document.getElementById('eric-ai-panel'); if (p) p.classList.add('active'); } },
@@ -1189,7 +1232,7 @@
                   title: t,
                   sub: ex.slice(0, 75),
                   tag: 'Case Study',
-                  href: `projects.html?project=${p.id}`
+                  href: (p.customPageUrl && p.customPageUrl.trim()) ? p.customPageUrl.trim() : `case-study.html?id=${p.id}`
                 });
               }
             });
@@ -1297,10 +1340,364 @@
         });
       }
 
+      
+      // 11. Progressive Skeleton Shimmer Clear on Image Load
+      function initProgressiveImages() {
+        document.querySelectorAll('.award-img-box img, .act-img-wrapper img, .arch-card-preview img').forEach(img => {
+          const markDone = () => {
+            if (img.parentElement) img.parentElement.classList.add('img-loaded');
+          };
+          if (img.complete && img.naturalWidth > 0) markDone();
+          else {
+            img.addEventListener('load', markDone, { once: true });
+            img.addEventListener('error', markDone, { once: true });
+          }
+        });
+      }
+
+      // 12. HR 1-Click Quick Message Templates on Contact Form
+      window.fillHrQuickMessage = function (type) {
+        const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+        const subj = document.getElementById('subject');
+        const msg = document.getElementById('message');
+        const nameInput = document.getElementById('name');
+        if (!msg) return;
+
+        const templates = {
+          intern: {
+            subj: 'internship',
+            vi: 'Chào Minh Trí, bên mình đã xem Portfolio của bạn và rất ấn tượng với các dự án thực chiến cùng tư duy ứng dụng AI Agent. Bên mình muốn mời bạn trao đổi phỏng vấn cho vị trí Thực tập sinh sắp tới tại công ty.',
+            en: 'Hi Minh Tri, we reviewed your portfolio and were impressed by your hands-on campaigns and AI Agent workflows. We would love to invite you for an interview regarding our upcoming Internship role.'
+          },
+          project: {
+            subj: 'video-freelance',
+            vi: 'Chào Minh Trí, mình muốn trao đổi hợp tác triển khai chiến dịch nội dung đa kênh / sản xuất Video ngắn TikTok & Reels cho thương hiệu trong thời gian tới.',
+            en: 'Hi Minh Tri, we would like to discuss collaborating on an upcoming omnichannel content / short-form TikTok & Reels campaign.'
+          },
+          ai: {
+            subj: 'content-creation',
+            vi: 'Chào Minh Trí, mình rất quan tâm đến cách bạn ứng dụng AI Agent tự động hóa quy trình Marketing & xây dựng hệ thống Web/CMS. Rất mong được kết nối trao đổi thêm cùng bạn!',
+            en: 'Hi Minh Tri, I am keen to connect and discuss AI Agent workflows for marketing automation and web systems.'
+          }
+        };
+        const picked = templates[type] || templates.intern;
+        if (subj) subj.value = picked.subj;
+        msg.value = isEn ? picked.en : picked.vi;
+        msg.style.borderColor = '#0071e3';
+        setTimeout(() => { msg.style.borderColor = ''; }, 900);
+        if (nameInput && !nameInput.value.trim()) nameInput.focus();
+        else msg.focus();
+      };
+
+      // 13. Dedicated Standalone Case Study Page Renderer (case-study.html?id=...)
+      function renderStandaloneCaseStudyPage() {
+        const heroBox = document.getElementById('cs-hero-dynamic');
+        const bodyBox = document.getElementById('cs-body-dynamic');
+        if (!heroBox || !bodyBox) return;
+
+        const dataSrc = (typeof portfolioData !== 'undefined' && portfolioData) ? portfolioData : (typeof DEFAULT_PORTFOLIO_DATA !== 'undefined' ? DEFAULT_PORTFOLIO_DATA : null);
+        if (!dataSrc || !Array.isArray(dataSrc.projects) || dataSrc.projects.length === 0) return;
+
+        const validProjects = dataSrc.projects.filter(p => {
+          const t = (p.title && (p.title.vi || p.title.en) || '').trim();
+          return t.length > 2;
+        });
+        if (validProjects.length === 0) return;
+
+        const params = new URLSearchParams(window.location.search);
+        const reqId = params.get('id') || params.get('project');
+        let idx = validProjects.findIndex(p => String(p.id) === String(reqId));
+        if (idx === -1) idx = 0;
+
+        const p = validProjects[idx];
+        const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+        const title = ((p.title && (p.title[isEn ? 'en' : 'vi'] || p.title.vi)) || '').replace(/^\d+\.\s*/, '');
+        const badge = (p.badge && (p.badge[isEn ? 'en' : 'vi'] || p.badge.vi)) || 'Case Study';
+        const role = (p.role && (p.role[isEn ? 'en' : 'vi'] || p.role.vi)) || '';
+        const overview = (p.overview && (p.overview[isEn ? 'en' : 'vi'] || p.overview.vi)) || (p.excerpt && (p.excerpt[isEn ? 'en' : 'vi'] || p.excerpt.vi)) || '';
+        const duration = (p.duration && (p.duration[isEn ? 'en' : 'vi'] || p.duration.vi)) || '';
+        const platformText = p.platform ? (typeof p.platform === 'object' ? p.platform.text : p.platform) : '';
+        const kpis = getProjectKpis(p, isEn);
+        const tools = p.tools || p.tags || [];
+
+        document.title = `${title} | Case Study — Đỗ Minh Trí`;
+        const bcTitle = document.getElementById('cs-breadcrumb-title');
+        if (bcTitle) bcTitle.textContent = title;
+
+        heroBox.innerHTML = `
+          <div class="cs-hero-card">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+              <span class="mockup-cat-pill" style="position:static;">${badge}</span>
+              <span style="font-size:0.84rem; color:#93c5fd; font-weight:700;"><i class="fa-solid fa-crown"></i> ${role}</span>
+              ${platformText ? `<span style="font-size:0.84rem; color:rgba(255,255,255,0.7);">• ${platformText}</span>` : ''}
+              ${duration ? `<span style="font-size:0.84rem; color:rgba(255,255,255,0.7);">• <i class="fa-regular fa-clock"></i> ${duration}</span>` : ''}
+            </div>
+            <h1 style="font-size:clamp(1.6rem, 3.4vw, 2.5rem); font-weight:800; line-height:1.22; color:#fff; margin:0 0 14px;">${title}</h1>
+            <p style="font-size:1rem; line-height:1.65; color:rgba(255,255,255,0.82); max-width:820px; margin:0;">${overview}</p>
+            <div class="cs-kpi-grid">
+              ${kpis.map(([num, lbl]) => `
+                <div class="cs-kpi-box">
+                  <strong>${num}</strong>
+                  <span>${lbl}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        const mapList = (arr, iconCls) => (arr || []).map(it => {
+          const txt = typeof it === 'object' ? (it[isEn ? 'en' : 'vi'] || it.vi || '') : it;
+          return `<li class="modal-list-item"><i class="${iconCls}"></i> <span>${txt}</span></li>`;
+        }).join('');
+
+        const prevProj = validProjects[(idx - 1 + validProjects.length) % validProjects.length];
+        const nextProj = validProjects[(idx + 1) % validProjects.length];
+        const getProjUrl = (proj) => (proj.customPageUrl && proj.customPageUrl.trim()) ? proj.customPageUrl.trim() : ('case-study.html?id=' + proj.id);
+
+        bodyBox.innerHTML = `
+          ${p.bannerImage ? `
+            <div style="margin-bottom:24px; border-radius:26px; overflow:hidden; border:1px solid var(--border-color); max-height:440px;">
+              <img src="${p.bannerImage}" alt="${title}" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+          ` : ''}
+
+          ${typeof buildVideoEmbedHtml === 'function' && p.videoUrl ? `<div class="cs-section-card">${buildVideoEmbedHtml(p.videoUrl, isEn)}</div>` : ''}
+
+          <div class="cs-detail-layout">
+            <div>
+              ${(p.objectives && p.objectives.length) ? `
+                <div class="cs-section-card">
+                  <h3 style="font-size:1.15rem; margin:0 0 14px;"><i class="fa-solid fa-bullseye text-orange-color"></i> ${isEn ? 'Campaign Objectives' : 'Mục Tiêu Chiến Dịch'}</h3>
+                  <ul class="modal-list">${mapList(p.objectives, 'fa-solid fa-circle-check')}</ul>
+                </div>
+              ` : ''}
+
+              ${(p.contributions && p.contributions.length) ? `
+                <div class="cs-section-card">
+                  <h3 style="font-size:1.15rem; margin:0 0 14px;"><i class="fa-solid fa-list-check text-primary-color"></i> ${isEn ? 'Execution & Key Contributions' : 'Triển Khai & Đóng Góp Cá Nhân'}</h3>
+                  <ul class="modal-list">${mapList(p.contributions, 'fa-solid fa-check text-primary-color')}</ul>
+                </div>
+              ` : ''}
+
+              ${(p.results && p.results.length) ? `
+                <div class="cs-section-card">
+                  <h3 style="font-size:1.15rem; margin:0 0 14px;"><i class="fa-solid fa-trophy text-orange-color"></i> ${isEn ? 'Measurable Results & Takeaways' : 'Kết Quả Đạt Được & Bài Học'}</h3>
+                  <ul class="modal-list">${mapList(p.results, 'fa-solid fa-star text-orange-color')}</ul>
+                </div>
+              ` : ''}
+            </div>
+
+            <div>
+              <div class="cs-section-card">
+                <h4 style="margin:0 0 14px; font-size:1.02rem;">${isEn ? 'Project Toolkit & Actions' : 'Công Cụ & Liên Kết Dự Án'}</h4>
+                <div class="skill-tools" style="margin-bottom:18px;">
+                  ${tools.map(t => `<span class="tool-pill">${t}</span>`).join(' ')}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  ${(p.demoUrl || p.videoUrl) ? `
+                    <a href="${p.demoUrl || p.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm w-100" style="justify-content:center;">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>${isEn ? 'Open Live Artifact / Demo' : 'Xem Sản Phẩm / Demo Thực Tế'}</span>
+                    </a>
+                  ` : ''}
+                  <button type="button" class="btn btn-outline btn-sm w-100" style="justify-content:center;" onclick="copyToClipboard(window.location.href, '${isEn ? 'Case study link copied!' : 'Đã sao chép link trang dự án!'}')">
+                    <i class="fa-solid fa-link"></i> <span>${isEn ? 'Copy Case Study URL' : 'Sao chép Link Trang Dự Án'}</span>
+                  </button>
+                  <a href="projects.html" class="btn btn-ghost btn-sm w-100" style="justify-content:center;">
+                    <i class="fa-solid fa-grid-2"></i> <span>${isEn ? 'Back to All Projects' : 'Quay lại tất cả dự án'}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${validProjects.length > 1 ? `
+            <div class="cs-nav-switcher">
+              <a href="${getProjUrl(prevProj)}" class="next-chapter-card">
+                <div>
+                  <span class="next-chapter-eyebrow"><i class="fa-solid fa-arrow-left"></i> ${isEn ? 'Previous Case Study' : 'Dự án trước'}</span>
+                  <h4 class="next-chapter-title" style="font-size:1rem;">${((prevProj.title && (prevProj.title[isEn ? 'en' : 'vi'] || prevProj.title.vi)) || '').replace(/^\d+\.\s*/, '')}</h4>
+                </div>
+              </a>
+              <a href="${getProjUrl(nextProj)}" class="next-chapter-card">
+                <div>
+                  <span class="next-chapter-eyebrow">${isEn ? 'Next Case Study' : 'Dự án tiếp theo'} <i class="fa-solid fa-arrow-right"></i></span>
+                  <h4 class="next-chapter-title" style="font-size:1rem;">${((nextProj.title && (nextProj.title[isEn ? 'en' : 'vi'] || nextProj.title.vi)) || '').replace(/^\d+\.\s*/, '')}</h4>
+                </div>
+              </a>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // 14. Temporary HR 1-Page Executive Summary Button & Print-Ready Modal
+      function syncHrSummaryVisibility() {
+        const enabled = !(typeof portfolioData !== 'undefined' && portfolioData && portfolioData.hrSummaryConfig && portfolioData.hrSummaryConfig.enabled === false);
+        document.querySelectorAll('.hr-summary-trigger-btn').forEach(btn => {
+          btn.style.display = enabled ? '' : 'none';
+        });
+      }
+      window.syncHrSummaryVisibility = syncHrSummaryVisibility;
+
+      function buildHrSummaryHtml() {
+        const d = (typeof portfolioData !== 'undefined' && portfolioData) ? portfolioData : (typeof DEFAULT_PORTFOLIO_DATA !== 'undefined' ? DEFAULT_PORTFOLIO_DATA : {});
+        const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+        const p = d.profile || {};
+        const c = p.contact || {};
+        const ab = d.about || {};
+        const name = (p.name && (p.name[isEn ? 'en' : 'vi'] || p.name.vi)) || 'Đỗ Minh Trí';
+        const headline = (p.headline && (p.headline[isEn ? 'en' : 'vi'] || p.headline.vi)) || 'Business & Digital Marketing | AI Agent Solutions';
+        const bio = (p.bio && (p.bio[isEn ? 'en' : 'vi'] || p.bio.vi)) || '';
+        const edus = ab.education || [];
+        const exps = (d.experiences || []).slice(0, 3);
+        const projs = (d.projects || []).filter(x => (x.title && (x.title.vi || '').length > 2)).slice(0, 3);
+        const certs = (d.certificates || []).slice(0, 4);
+
+        return `
+          <div class="hr-exec-head">
+            <div class="hr-exec-profile">
+              <img src="${p.avatar || 'avatar.jpg'}" alt="${name}" class="hr-exec-avatar" onerror="this.src='CV.png'">
+              <div>
+                <h2 style="margin:0; font-size:1.45rem; font-weight:800;">${name} <span style="font-weight:600; color:var(--text-muted); font-size:1rem;">${p.alias || '(Eric Do)'}</span></h2>
+                <p style="margin:4px 0 6px; font-weight:700; color:var(--accent-apple, #0071e3); font-size:0.92rem;">${headline}</p>
+                <div style="font-size:0.8rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:12px;">
+                  <span><i class="fa-solid fa-envelope"></i> ${c.email || 'contact@dominhtri.id.vn'}</span>
+                  <span><i class="fa-solid fa-phone"></i> ${c.phone || '0934 454 099'}</span>
+                  <span><i class="fa-solid fa-location-dot"></i> ${(c.address && (c.address[isEn ? 'en' : 'vi'] || c.address.vi)) || 'Đà Nẵng'}</span>
+                  <span><i class="fa-solid fa-globe"></i> dominhtri.id.vn</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:0.88rem; line-height:1.6; margin:0 0 18px; color:var(--text-main);">${bio}</p>
+
+          <div class="hr-exec-grid">
+            <div class="hr-exec-block">
+              <h4><i class="fa-solid fa-graduation-cap"></i> ${isEn ? 'Education' : 'Học Vấn Trọng Tâm'}</h4>
+              <ul class="hr-exec-list">
+                ${edus.map(e => `<li><strong>${(e.school && (e.school[isEn ? 'en' : 'vi'] || e.school.vi)) || ''}</strong> (${(e.badge && (e.badge[isEn ? 'en' : 'vi'] || e.badge.vi)) || ''})<br><span style="color:var(--text-muted);">${(e.major && (e.major[isEn ? 'en' : 'vi'] || e.major.vi)) || ''}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="hr-exec-block">
+              <h4><i class="fa-solid fa-trophy"></i> ${isEn ? 'Key Honors & Credentials' : 'Giải Thưởng & Chứng Chỉ'}</h4>
+              <ul class="hr-exec-list">
+                ${certs.map(cert => `<li><strong>${(cert.title && (cert.title[isEn ? 'en' : 'vi'] || cert.title.vi)) || ''}</strong> — <span style="color:var(--text-muted);">${(cert.organization && (cert.organization[isEn ? 'en' : 'vi'] || cert.organization.vi)) || ''}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="hr-exec-block">
+              <h4><i class="fa-solid fa-briefcase"></i> ${isEn ? 'Leadership & Experience' : 'Kinh Nghiệm & Lãnh Đạo'}</h4>
+              <ul class="hr-exec-list">
+                ${exps.map(ex => `<li><strong>${(ex.role && (ex.role[isEn ? 'en' : 'vi'] || ex.role.vi)) || ''}</strong><br><span style="color:var(--text-muted);">${typeof ex.organization === 'object' ? (ex.organization[isEn ? 'en' : 'vi'] || ex.organization.vi) : (ex.organization || '')} (${(ex.period && (ex.period[isEn ? 'en' : 'vi'] || ex.period.vi)) || ''})</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="hr-exec-block">
+              <h4><i class="fa-solid fa-rocket"></i> ${isEn ? 'Featured Case Studies & KPIs' : 'Dự Án Thực Chiến & KPI'}</h4>
+              <ul class="hr-exec-list">
+                ${projs.map(pr => {
+                  const kp = getProjectKpis(pr, isEn).map(k => k[0] + ' ' + k[1]).join(' • ');
+                  return `<li><strong>${((pr.title && (pr.title[isEn ? 'en' : 'vi'] || pr.title.vi)) || '').replace(/^\d+\.\s*/, '')}</strong><br><span style="color:var(--accent-apple, #0071e3); font-weight:600; font-size:0.8rem;">${kp}</span></li>`;
+                }).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      window.openHrSummaryModal = function () {
+        let modal = document.getElementById('hr-summary-modal');
+        let backdrop = document.getElementById('hr-summary-backdrop');
+        const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+        if (!modal) {
+          backdrop = document.createElement('div');
+          backdrop.id = 'hr-summary-backdrop';
+          backdrop.className = 'modal-backdrop';
+          backdrop.style.zIndex = '2035';
+          backdrop.onclick = window.closeHrSummaryModal;
+
+          modal = document.createElement('div');
+          modal.id = 'hr-summary-modal';
+          modal.className = 'hr-summary-modal-box';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.innerHTML = `
+            <div class="hr-summary-topbar">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="live-status-dot"></span>
+                <strong id="hr-sum-head-title" style="font-size:0.95rem;">Tóm Tắt Hồ Sơ 1 Trang (Executive Summary)</strong>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="printHrSummary()">
+                  <i class="fa-solid fa-print"></i> <span id="hr-sum-print-lbl">In / Lưu PDF A4</span>
+                </button>
+                <a href="CV_DoMinhTri.pdf" target="_blank" class="btn btn-outline btn-sm cv-dynamic-link">
+                  <i class="fa-solid fa-file-pdf"></i> <span>CV Gốc</span>
+                </a>
+                <button type="button" class="modal-close-btn" style="position:static;" onclick="closeHrSummaryModal()"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            </div>
+            <div class="hr-summary-scroll" id="hr-summary-printable"></div>
+          `;
+          document.body.appendChild(backdrop);
+          document.body.appendChild(modal);
+        }
+
+        const headTitle = document.getElementById('hr-sum-head-title');
+        if (headTitle) headTitle.textContent = isEn ? '1-Page Executive Summary (HR View)' : 'Tóm Tắt Hồ Sơ 1 Trang (HR Quick View)';
+        const printLbl = document.getElementById('hr-sum-print-lbl');
+        if (printLbl) printLbl.textContent = isEn ? 'Print / Save A4 PDF' : 'In / Lưu PDF A4';
+
+        const body = document.getElementById('hr-summary-printable');
+        if (body) body.innerHTML = buildHrSummaryHtml();
+
+        backdrop.classList.add('active');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeHrSummaryModal = function () {
+        const modal = document.getElementById('hr-summary-modal');
+        const backdrop = document.getElementById('hr-summary-backdrop');
+        if (modal) modal.classList.remove('active');
+        if (backdrop) backdrop.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+
+      window.printHrSummary = function () {
+        document.body.classList.add('printing-hr-summary');
+        window.print();
+        setTimeout(() => document.body.classList.remove('printing-hr-summary'), 600);
+      };
+
+      function initHrSummaryFeature() {
+        const ctaGroup = document.querySelector('.hero-cta-group');
+        if (ctaGroup && !document.getElementById('hero-hr-summary-btn')) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = 'hero-hr-summary-btn';
+          btn.className = 'btn btn-outline btn-lg hr-summary-trigger-btn';
+          btn.onclick = window.openHrSummaryModal;
+          const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+          btn.innerHTML = `<i class="fa-solid fa-bolt"></i> <span data-i18n="hr.btn_summary">${isEn ? '1-Page Summary' : 'Tóm tắt 1 trang'}</span>`;
+          ctaGroup.appendChild(btn);
+        }
+        syncHrSummaryVisibility();
+      }
+
+      window.onPortfolioLangChange = function () {
+        renderStandaloneCaseStudyPage();
+        syncHrSummaryVisibility();
+      };
+
       window.addEventListener('load', () => {
         initSmartLinkPrefetch();
         initEricAiConcierge();
         initCommandPalette();
+        initHrSummaryFeature();
+        renderStandaloneCaseStudyPage();
+        initProgressiveImages();
         refreshAllSwipeIndicators();
         if (portfolioData) {
           window.renderProjectsGrid();

@@ -38,7 +38,7 @@
     "image": "https://dominhtri.id.vn/avatar.jpg",
     "sameAs": [
       "https://www.linkedin.com/in/dominhtri2206",
-      "https://www.facebook.com/dominhtri2206",
+      "https://www.facebook.com/EricDo.102",
       "https://github.com/dominhtri2206-create"
     ],
     "telephone": "+84-934-454-099",
@@ -163,7 +163,7 @@
     </ul>
 
     <div class="drawer-footer">
-      <button type="button" class="btn btn-outline w-100 mb-2 dyn-qr-btn" onclick="closeDrawerSafe(); openBusinessCardModal();">
+      <button type="button" class="btn btn-outline w-100 mb-2 dyn-qr-btn" onclick="closeDrawerSafe(); openBusinessCardModal();" style="display:none;">
         <i class="fa-solid fa-qrcode"></i> <span data-i18n="qr.btn_open_card">Danh thiếp QR (.vcf)</span>
       </button>
       <a href="CV_DoMinhTri.pdf" target="_blank" class="btn btn-outline w-100 mb-2 cv-dynamic-link" download="CV_DoMinhTri.pdf">
@@ -233,13 +233,16 @@
               </div>
 
               <div class="contact-quick-actions" style="flex-wrap: wrap;">
+                <a href="#" id="contact-booking-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:none; background: #059669; border-color: #059669;">
+                  <i class="fa-regular fa-calendar-check"></i> <span id="contact-booking-label-text">Đặt lịch hẹn 15p</span>
+                </a>
                 <a href="https://zalo.me/0934454099" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                   <i class="fa-solid fa-comment-dots"></i> <span>Nhắn Zalo ngay</span>
                 </a>
                 <a href="mailto:contact@dominhtri.id.vn" class="btn btn-outline btn-sm">
                   <i class="fa-solid fa-envelope"></i> <span data-i18n="contact.btn_mail">Gửi Email</span>
                 </a>
-                <button type="button" class="btn btn-outline btn-sm dyn-qr-btn" onclick="openBusinessCardModal()">
+                <button type="button" class="btn btn-outline btn-sm dyn-qr-btn" onclick="openBusinessCardModal()" style="display:none;">
                   <i class="fa-solid fa-qrcode"></i> <span data-i18n="qr.btn_open_card">Danh thiếp QR (.vcf)</span>
                 </button>
               </div>
@@ -248,7 +251,7 @@
                 <a href="https://www.linkedin.com/in/dominhtri2206" target="_blank" rel="noopener noreferrer" class="social-channel-pill dyn-linkedin-link">
                   <i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i> <span>LinkedIn</span>
                 </a>
-                <a href="https://www.facebook.com/dominhtri2206" target="_blank" rel="noopener noreferrer" class="social-channel-pill dyn-facebook-link">
+                <a href="https://www.facebook.com/EricDo.102" target="_blank" rel="noopener noreferrer" class="social-channel-pill dyn-facebook-link">
                   <i class="fa-brands fa-facebook" style="color: #1877f2;"></i> <span>Facebook</span>
                 </a>
                 <a href="https://github.com/dominhtri2206-create" target="_blank" rel="noopener noreferrer" class="social-channel-pill dyn-github-link">
@@ -274,7 +277,7 @@
               </div>
               <div class="reference-note">
                 <i class="fa-solid fa-circle-check text-success"></i>
-                <span data-i18n="contact.ref_note">Giảng viên trực tiếp giảng dạy và đánh giá năng lực học thuật &amp; thái độ làm việc tại trường.</span>
+                <span data-i18n="contact.ref_note">Thông tin liên hệ chi tiết của người tham chiếu sẽ được cung cấp khi có yêu cầu từ nhà tuyển dụng.</span>
               </div>
             </div>
           </div>
@@ -328,6 +331,12 @@
 
                 <div class="form-group">
                   <label for="message" class="form-label"><span data-i18n="contact.lbl_msg">Nội dung tin nhắn</span> <span class="required">*</span></label>
+                                    <div class="hr-quick-chips-wrap" id="hr-quick-chips">
+                    <span class="hr-quick-chips-label" data-i18n="hr.quick_label"><i class="fa-solid fa-wand-magic-sparkles text-primary-color"></i> Điền nhanh 1 chạm:</span>
+                    <button type="button" class="hr-chip-btn" onclick="fillHrQuickMessage('intern')"><i class="fa-solid fa-briefcase"></i> <span data-i18n="hr.chip_intern">Mời phỏng vấn Thực tập</span></button>
+                    <button type="button" class="hr-chip-btn" onclick="fillHrQuickMessage('project')"><i class="fa-solid fa-clapperboard"></i> <span data-i18n="hr.chip_proj">Hợp tác Dự án / Video</span></button>
+                    <button type="button" class="hr-chip-btn" onclick="fillHrQuickMessage('ai')"><i class="fa-solid fa-robot"></i> <span data-i18n="hr.chip_ai">Trao đổi AI Agent</span></button>
+                  </div>
                   <div class="input-with-icon textarea-icon">
                     <i class="fa-regular fa-message"></i>
                     <textarea id="message" name="message" rows="4" class="form-control" placeholder="Nhập chi tiết yêu cầu hoặc lời nhắn của bạn..." data-i18n-placeholder="contact.holder_msg" required></textarea>
@@ -380,10 +389,10 @@
         <div class="footer-social-row">
           <a href="mailto:contact@dominhtri.id.vn" class="minimal-pill-link dyn-email-link" title="Gửi Email"><i class="fa-solid fa-envelope"></i> <span>Email</span></a>
           <a href="https://zalo.me/0934454099" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-zalo dyn-zalo-link" title="Chat Zalo"><i class="fa-solid fa-comment-dots"></i> <span>Zalo</span></a>
-          <a href="https://www.facebook.com/dominhtri2206" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-fb dyn-facebook-link" title="Facebook"><i class="fa-brands fa-facebook"></i> <span>Facebook</span></a>
+          <a href="https://www.facebook.com/EricDo.102" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-fb dyn-facebook-link" title="Facebook"><i class="fa-brands fa-facebook"></i> <span>Facebook</span></a>
           <a href="https://www.linkedin.com/in/dominhtri2206" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-li dyn-linkedin-link" title="LinkedIn"><i class="fa-brands fa-linkedin"></i> <span>LinkedIn</span></a>
           <a href="https://github.com/dominhtri2206-create" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-gh dyn-github-link" title="GitHub"><i class="fa-brands fa-github"></i> <span>GitHub</span></a>
-          <button type="button" class="minimal-pill-link minimal-pill-qr dyn-qr-btn" onclick="openBusinessCardModal()"><i class="fa-solid fa-qrcode"></i> <span data-i18n="qr.pill_label">Mã QR / vCard</span></button>
+          <button type="button" class="minimal-pill-link minimal-pill-qr dyn-qr-btn" onclick="openBusinessCardModal()" style="display:none;"><i class="fa-solid fa-qrcode"></i> <span data-i18n="qr.pill_label">Mã QR / vCard</span></button>
         </div>
       </div>
 
@@ -427,7 +436,7 @@
       <i class="fa-solid fa-comment-dots"></i>
       <span data-i18n="dock.zalo">Zalo</span>
     </a>
-    <button type="button" class="dock-action-btn dock-qr dyn-qr-btn" onclick="openBusinessCardModal()">
+    <button type="button" class="dock-action-btn dock-qr dyn-qr-btn" onclick="openBusinessCardModal()" style="display:none;">
       <i class="fa-solid fa-qrcode"></i>
       <span data-i18n="dock.qr">Mã QR</span>
     </button>

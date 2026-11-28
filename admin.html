@@ -1122,6 +1122,19 @@
           </div>
         </div>
 
+                <div class="bento-card" style="padding: 18px 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <h3 class="card-title" style="font-size: 1rem; margin-bottom: 4px;"><i class="fa-solid fa-bolt text-primary-color"></i> Nút Tạm "Tóm Tắt 1 Trang (HR Quick View / In A4)"</h3>
+              <p class="card-subtitle" style="margin: 0;">Hiển thị nút xem nhanh tóm tắt hồ sơ 1 trang trên Hero &amp; <code>Ctrl + K</code>. Khi tương lai bạn làm nhiều trang dự án riêng và không cần nút này nữa, chỉ cần gạt tắt tại đây.</p>
+            </div>
+            <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer;">
+              <input type="checkbox" id="chk-enable-hr-summary" checked onchange="markAdminDirty()">
+              <span>Hiển thị nút trên Web</span>
+            </label>
+          </div>
+        </div>
+
         <!-- Bento Card: Personal Bio & Positioning -->
         <div class="bento-card">
           <div class="card-header-row">
@@ -1662,112 +1675,47 @@
           </div>
         </div>
       
-        <!-- Bento Card: 3 Skill Proof Matrix Cards (about.html) -->
+        <!-- Bento Card: Dynamic Unlimited Skill Proof Matrix Cards (about.html) -->
         <div class="bento-card">
           <div class="card-header-row">
             <div>
-              <h3 class="card-title"><i class="fa-solid fa-award"></i> 3 Thẻ Kỹ Năng Thực Chiến &amp; Minh Chứng (Skill Matrix)</h3>
-              <p class="card-subtitle">Quản lý 3 ô kỹ năng kèm con số minh chứng (+180% Engagement, 120K+ Views, MOS Certified) ở cuối trang about.html</p>
+              <h3 class="card-title"><i class="fa-solid fa-award"></i> Danh Sách Thẻ Kỹ Năng Thực Chiến &amp; Minh Chứng (Skill Matrix)</h3>
+              <p class="card-subtitle">Thêm không giới hạn số lượng thẻ kỹ năng, chỉnh sửa, xóa hoặc bấm ↑ / ↓ đổi thứ tự hiển thị trên trang about.html</p>
             </div>
-            <button type="button" class="btn btn-primary btn-sm btn-save-github" onclick="publishDataToGitHub()">
-              <i class="fa-solid fa-cloud-arrow-up"></i> <span>Lưu thẻ kỹ năng</span>
-            </button>
-          </div>
-
-          <div class="form-grid">
-            
-            <div class="form-group col-12" style="padding: 14px; border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius-md); background: #F9F9FB;">
-              <strong style="display: block; color: var(--accent-apple); margin-bottom: 10px;">Thẻ Kỹ Năng #1</strong>
-              <div class="form-grid">
-                <div class="form-group col-4">
-                  <label class="form-label">Nhãn minh chứng (Proof Badge)</label>
-                  <input type="text" id="sk1-proof" class="form-control" placeholder="+180% Engagement">
-                </div>
-                <div class="form-group col-4">
-                  <label class="form-label">Tiêu đề kỹ năng (VI)</label>
-                  <input type="text" id="sk1-title-vi" class="form-control">
-                </div>
-                <div class="form-group col-4">
-                  <label class="form-label">Skill Title (EN)</label>
-                  <input type="text" id="sk1-title-en" class="form-control">
-                </div>
-                <div class="form-group col-6">
-                  <label class="form-label">Mô tả thực chiến (VI)</label>
-                  <textarea id="sk1-desc-vi" class="form-control" rows="2"></textarea>
-                </div>
-                <div class="form-group col-6">
-                  <label class="form-label">Skill Description (EN)</label>
-                  <textarea id="sk1-desc-en" class="form-control" rows="2"></textarea>
-                </div>
-                <div class="form-group col-12">
-                  <label class="form-label">Tags công cụ (phân cách bằng dấu phẩy)</label>
-                  <input type="text" id="sk1-tools" class="form-control" placeholder="IMC Plan, Storytelling, Meta Suite">
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group col-12" style="padding: 14px; border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius-md); background: #F9F9FB;">
-              <strong style="display: block; color: var(--accent-apple); margin-bottom: 10px;">Thẻ Kỹ Năng #2</strong>
-              <div class="form-grid">
-                <div class="form-group col-4">
-                  <label class="form-label">Nhãn minh chứng (Proof Badge)</label>
-                  <input type="text" id="sk2-proof" class="form-control" placeholder="+180% Engagement">
-                </div>
-                <div class="form-group col-4">
-                  <label class="form-label">Tiêu đề kỹ năng (VI)</label>
-                  <input type="text" id="sk2-title-vi" class="form-control">
-                </div>
-                <div class="form-group col-4">
-                  <label class="form-label">Skill Title (EN)</label>
-                  <input type="text" id="sk2-title-en" class="form-control">
-                </div>
-                <div class="form-group col-6">
-                  <label class="form-label">Mô tả thực chiến (VI)</label>
-                  <textarea id="sk2-desc-vi" class="form-control" rows="2"></textarea>
-                </div>
-                <div class="form-group col-6">
-                  <label class="form-label">Skill Description (EN)</label>
-                  <textarea id="sk2-desc-en" class="form-control" rows="2"></textarea>
-                </div>
-                <div class="form-group col-12">
-                  <label class="form-label">Tags công cụ (phân cách bằng dấu phẩy)</label>
-                  <input type="text" id="sk2-tools" class="form-control" placeholder="IMC Plan, Storytelling, Meta Suite">
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group col-12" style="padding: 14px; border: 1px solid rgba(0,0,0,0.07); border-radius: var(--radius-md); background: #F9F9FB;">
-              <strong style="display: block; color: var(--accent-apple); margin-bottom: 10px;">Thẻ Kỹ Năng #3</strong>
-              <div class="form-grid">
-                <div class="form-group col-4">
-                  <label class="form-label">Nhãn minh chứng (Proof Badge)</label>
-                  <input type="text" id="sk3-proof" class="form-control" placeholder="+180% Engagement">
-                </div>
-                <div class="form-group col-4">
-                  <label class="form-label">Tiêu đề kỹ năng (VI)</label>
-                  <input type="text" id="sk3-title-vi" class="form-control">
-                </div>
-                <div class="form-group col-4">
-                  <label class="form-label">Skill Title (EN)</label>
-                  <input type="text" id="sk3-title-en" class="form-control">
-                </div>
-                <div class="form-group col-6">
-                  <label class="form-label">Mô tả thực chiến (VI)</label>
-                  <textarea id="sk3-desc-vi" class="form-control" rows="2"></textarea>
-                </div>
-                <div class="form-group col-6">
-                  <label class="form-label">Skill Description (EN)</label>
-                  <textarea id="sk3-desc-en" class="form-control" rows="2"></textarea>
-                </div>
-                <div class="form-group col-12">
-                  <label class="form-label">Tags công cụ (phân cách bằng dấu phẩy)</label>
-                  <input type="text" id="sk3-tools" class="form-control" placeholder="IMC Plan, Storytelling, Meta Suite">
-                </div>
-              </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openSkillEditModal(null)">
+                <i class="fa-solid fa-plus"></i> <span>Thêm thẻ kỹ năng</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm btn-save-github" onclick="publishDataToGitHub()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> <span>Lưu lên GitHub</span>
+              </button>
             </div>
           </div>
+          <div class="items-grid" id="skills-list-container"></div>
         </div>
-      
+
+        <!-- Bento Card: Testimonials / Endorsements Manager (about.html) -->
+        <div class="bento-card">
+          <div class="card-header-row">
+            <div>
+              <h3 class="card-title"><i class="fa-solid fa-quote-left"></i> Đánh Giá &amp; Nhận Xét Thực Tế (Testimonials / Endorsements)</h3>
+              <p class="card-subtitle">Quản lý lời nhận xét từ Giảng viên, Ban Chủ nhiệm CLB hoặc Cộng sự dự án ở cuối trang about.html</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <label style="font-size: 0.82rem; font-weight: 600; cursor: pointer;">
+                <input type="checkbox" id="chk-enable-testimonials" checked onchange="markAdminDirty()"> Hiện mục Nhận xét
+              </label>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openTestiEditModal(null)">
+                <i class="fa-solid fa-plus"></i> <span>Thêm nhận xét</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm btn-save-github" onclick="publishDataToGitHub()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> <span>Lưu lên GitHub</span>
+              </button>
+            </div>
+          </div>
+          <div class="items-grid" id="testis-list-container"></div>
+        </div>
+
         <!-- Bento Card: macOS Tool Dock & Infinite Marquee Stack -->
         <div class="bento-card">
           <div class="card-header-row">
@@ -2296,6 +2244,14 @@
               <label class="form-label">Web3Forms Access Key (Tùy chọn — Miễn phí tại https://web3forms.com)</label>
               <input type="text" id="contact-web3forms-key" class="form-control" placeholder="Ví dụ: a1b2c3d4-e5f6-7890-abcd-ef1234567890 (Để trống nếu dùng chế độ Email/Zalo trực tiếp)">
             </div>
+            <div class="form-group col-8">
+              <label class="form-label"><i class="fa-regular fa-calendar-check" style="color:#059669;"></i> Link Đặt Lịch Hẹn Phỏng Vấn / Trao Đổi 15p (Google Calendar / Calendly — Bỏ trống sẽ tự ẩn nút)</label>
+              <input type="url" id="contact-booking-url" class="form-control" placeholder="https://calendly.com/... hoặc link Google Calendar Appointment">
+            </div>
+            <div class="form-group col-4">
+              <label class="form-label">Nhãn nút Đặt lịch</label>
+              <input type="text" id="contact-booking-label" class="form-control" placeholder="Đặt lịch hẹn 15p">
+            </div>
           </div>
         </div>
       </section>
@@ -2513,6 +2469,10 @@
             <textarea id="proj-highlights-en" class="form-control" placeholder="+180% Fanpage engagement&#10;20+ Canva assets"></textarea>
           </div>
 
+                    <div class="form-group col-12">
+            <label class="form-label"><i class="fa-solid fa-file-lines text-primary-color"></i> Đường dẫn Trang Riêng Chuyên Sâu Của Dự Án (Tùy chọn)</label>
+            <input type="text" id="proj-custom-page-url" class="form-control" placeholder="Bỏ trống = Tự động tạo trang riêng tại case-study.html?id=... (Hoặc nhập file riêng tương lai, vd: du-an-tiktok.html)">
+          </div>
           <!-- Project Banner Image Upload -->
           <div class="form-group col-12">
             <label class="form-label">Ảnh bìa / Banner dự án (Tùy chọn)</label>
@@ -2930,6 +2890,104 @@
         </button>
       </div>
     </div>
+  </div>
+
+    <!-- ==================== MODAL: ADD / EDIT SKILL CARD ==================== -->
+  <div class="modal-backdrop" id="modal-skill-editor">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-head">
+        <h3 id="modal-skill-title">Chỉnh Sửa Thẻ Kỹ Năng</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeSkillEditModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-edit-skill" onsubmit="saveSkillModal(event)">
+        <input type="hidden" id="sk-edit-idx">
+        <div class="form-grid">
+          <div class="form-group col-6">
+            <label class="form-label">Nhãn minh chứng số liệu (Proof Badge)</label>
+            <input type="text" id="sk-modal-proof" class="form-control" placeholder="+180% Engagement" required>
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label">Mã Icon FontAwesome</label>
+            <input type="text" id="sk-modal-icon" class="form-control" placeholder="fa-solid fa-bullhorn">
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label"><span>Tiêu đề kỹ năng</span> <span class="lang-indicator lang-vi">VI</span></label>
+            <input type="text" id="sk-modal-title-vi" class="form-control" required>
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label"><span>Skill Title</span> <span class="lang-indicator lang-en">EN</span></label>
+            <input type="text" id="sk-modal-title-en" class="form-control">
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label"><span>Mô tả thực chiến</span> <span class="lang-indicator lang-vi">VI</span></label>
+            <textarea id="sk-modal-desc-vi" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label"><span>Skill Description</span> <span class="lang-indicator lang-en">EN</span></label>
+            <textarea id="sk-modal-desc-en" class="form-control" rows="3"></textarea>
+          </div>
+          <div class="form-group col-12">
+            <label class="form-label">Tags công cụ (phân cách bằng dấu phẩy)</label>
+            <input type="text" id="sk-modal-tools" class="form-control" placeholder="IMC Plan, Storytelling, Meta Suite">
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" onclick="closeSkillEditModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Lưu &amp; Đẩy lên GitHub</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT TESTIMONIAL ==================== -->
+  <div class="modal-backdrop" id="modal-testi-editor">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-head">
+        <h3 id="modal-testi-title">Chỉnh Sửa Nhận Xét / Đánh Giá</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeTestiEditModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-edit-testi" onsubmit="saveTestiModal(event)">
+        <input type="hidden" id="testi-edit-idx">
+        <div class="form-grid">
+          <div class="form-group col-6">
+            <label class="form-label">Tên Người Nhận Xét / Đơn Vị</label>
+            <input type="text" id="testi-modal-name" class="form-control" placeholder="Cô Nguyễn Thị Thanh Tâm" required>
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label">Nhãn Uy Tín (Badge nhỏ góc phải)</label>
+            <input type="text" id="testi-modal-badge-vi" class="form-control" placeholder="Giảng viên hướng dẫn">
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label"><span>Chức vụ / Vai trò</span> <span class="lang-indicator lang-vi">VI</span></label>
+            <input type="text" id="testi-modal-role-vi" class="form-control" placeholder="Bộ môn Digital Marketing • FPT" required>
+          </div>
+          <div class="form-group col-6">
+            <label class="form-label"><span>Role / Title</span> <span class="lang-indicator lang-en">EN</span></label>
+            <input type="text" id="testi-modal-role-en" class="form-control" placeholder="Digital Marketing Faculty • FPT">
+          </div>
+          <div class="form-group col-12">
+            <label class="form-label"><span>Nội dung nhận xét</span> <span class="lang-indicator lang-vi">VI</span></label>
+            <textarea id="testi-modal-quote-vi" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="form-group col-12">
+            <label class="form-label"><span>Endorsement Quote</span> <span class="lang-indicator lang-en">EN</span></label>
+            <textarea id="testi-modal-quote-en" class="form-control" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" onclick="closeTestiEditModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Lưu &amp; Đẩy lên GitHub</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Unsaved Changes Floating Bar -->
+  <div id="unsaved-changes-bar" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:9990; background:#1D1D1F; color:#fff; padding:10px 18px; border-radius:999px; box-shadow:0 16px 40px rgba(0,0,0,0.35); align-items:center; gap:14px; font-size:0.86rem; font-weight:600; border:1px solid rgba(255,255,255,0.14);">
+    <span><i class="fa-solid fa-circle-exclamation" style="color:#fbbf24;"></i> Bạn có thay đổi chưa lưu lên GitHub</span>
+    <button type="button" class="btn btn-primary btn-sm" style="padding:6px 14px;" onclick="publishDataToGitHub()">
+      <i class="fa-solid fa-cloud-arrow-up"></i> Lưu ngay
+    </button>
   </div>
 
   <!-- Toast Notification Container -->
@@ -3369,6 +3427,7 @@
         const commitHash = putResult.commit ? putResult.commit.sha.slice(0, 7) : 'mới nhất';
         console.log('🎉 CẬP NHẬT THÀNH CÔNG LÊN GITHUB! Commit:', commitHash, putResult);
 
+        clearAdminDirty();
         const successMsg = `Lưu thành công lên GitHub! (Commit: ${commitHash})`;
         showToast(`🚀 ${successMsg}`, 'success');
         showStatusBanner('success', `✅ ${successMsg} - Dữ liệu data.json đã được lưu vào nhánh '${authConfig.branch}' lúc ${timeStr}.`);
@@ -3504,6 +3563,8 @@
       setInputValue('ana-umami-url', ana.umamiScriptUrl || 'https://cloud.umami.is/script.js');
       const cfg = currentData.contactConfig || {};
       setInputValue('contact-web3forms-key', cfg.web3formsKey || '');
+      setInputValue('contact-booking-url', cfg.bookingUrl || '');
+      setInputValue('contact-booking-label', cfg.bookingLabel || 'Đặt lịch hẹn 15p');
 
       const avatarEl = document.getElementById('profile-avatar-preview');
       if (avatarEl) avatarEl.src = p.avatar || 'avatar.jpg';
@@ -3596,16 +3657,11 @@
         { proof: '120K+ Organic Views', title: { vi: 'Sản xuất Video ngắn TikTok / Reels', en: 'Short-form Video (TikTok / Reels)' }, desc: { vi: 'Lên kịch bản Hook 3s đầu, trực tiếp quay dựng, xử lý nhịp điệu âm thanh & màu sắc bắt xu hướng.', en: '3-second hook scripting, shooting, and trend-driven pacing in CapCut & Premiere.' }, tools: ['CapCut Pro', 'Premiere Pro', 'Hook 3s'] },
         { proof: 'MOS Certified', title: { vi: 'SEO Onpage & Phân tích Dữ liệu', en: 'Onpage SEO & Data Analytics' }, desc: { vi: 'Nghiên cứu 150+ từ khóa theo hành trình mua hàng, xử lý báo cáo KPI bằng Excel MOS chuẩn quốc tế.', en: 'Researching 150+ buyer-journey keywords and modeling KPI dashboards with certified MOS Excel.' }, tools: ['Search Console', 'Excel MOS', 'GA4'] }
       ];
-      const skList = (currentData.about && Array.isArray(currentData.about.skillCards) && currentData.about.skillCards.length === 3) ? currentData.about.skillCards : defaultSkills;
-      skList.forEach((sk, idx) => {
-        const n = idx + 1;
-        setInputValue(`sk${n}-proof`, sk.proof || '');
-        setInputValue(`sk${n}-title-vi`, sk.title ? sk.title.vi : '');
-        setInputValue(`sk${n}-title-en`, sk.title ? sk.title.en : '');
-        setInputValue(`sk${n}-desc-vi`, sk.desc ? sk.desc.vi : '');
-        setInputValue(`sk${n}-desc-en`, sk.desc ? sk.desc.en : '');
-        setInputValue(`sk${n}-tools`, Array.isArray(sk.tools) ? sk.tools.join(', ') : '');
-      });
+      if (!currentData.about) currentData.about = {};
+      if (!Array.isArray(currentData.about.skillCards) || currentData.about.skillCards.length === 0) {
+        currentData.about.skillCards = defaultSkills;
+      }
+      renderSkillsAdminList();
 
       const vis = c.socialVisibility || {};
       const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = (val !== false); };
@@ -3646,6 +3702,9 @@
       fillPh('award', ph.awards, 'Giải thưởng & Chứng nhận Quốc tế', 'National Honors & Verified Credentials', 'Thành Tích & Minh Chứng Xác Thực', 'Awards & Verified Certifications', 'Gộp gọn toàn bộ giải thưởng khởi nghiệp cấp quốc gia và chứng chỉ quốc tế kèm hình ảnh bằng khen gốc xác thực.', 'Consolidated national startup awards and international certifications backed by official verifiable documents.');
       fillPh('contact', ph.contact, 'Kết nối hợp tác', 'Let’s Connect', 'Bắt Đầu Cuộc Trò Chuyện', 'Start a Conversation', 'Sẵn sàng đón nhận cơ hội Thực tập Marketing, Phát triển Kinh doanh hoặc các dự án sáng tạo nội dung & AI Agent.', 'Open to Marketing Internships, Business Development roles, or creative content & AI Agent collaborations.');
       setChk('chk-enable-ai', aiCfg.enabled);
+      setChk('chk-enable-hr-summary', currentData.hrSummaryConfig ? currentData.hrSummaryConfig.enabled : true);
+      setChk('chk-enable-testimonials', currentData.testimonialsConfig ? currentData.testimonialsConfig.enabled : true);
+      renderTestisAdminList();
       setInputValue('ai-gemini-key', decodeObfKeyAdmin(aiCfg.geminiKeyEncoded || aiCfg.geminiApiKey || ''));
       setInputValue('ai-proxy-url', aiCfg.proxyUrl || '');
       setInputValue('ai-welcome-vi', aiCfg.welcome ? (aiCfg.welcome.vi || '') : 'Xin chào! 👋 Mình là <strong>Eric AI</strong> — trợ lý hồ sơ của Đỗ Minh Trí. Bạn muốn xem nhanh điểm mạnh, KPI dự án thực chiến, ứng dụng AI Agent hay mở bản CV PDF?');
@@ -3681,6 +3740,7 @@
 
       // 5. Render Activities
       renderActsList();
+      clearAdminDirty();
     }
 
     function collectProfileFormData() {
@@ -3869,12 +3929,7 @@
         org: getInputValue('vcard-org-input', 'dominhtri.id.vn • Đà Nẵng, Việt Nam'),
         note: getInputValue('vcard-note-input', '')
       };
-      ab.skillCards = [1, 2, 3].map(n => ({
-        proof: getInputValue(`sk${n}-proof`),
-        title: { vi: getInputValue(`sk${n}-title-vi`), en: getInputValue(`sk${n}-title-en`) || getInputValue(`sk${n}-title-vi`) },
-        desc: { vi: getInputValue(`sk${n}-desc-vi`), en: getInputValue(`sk${n}-desc-en`) || getInputValue(`sk${n}-desc-vi`) },
-        tools: getInputValue(`sk${n}-tools`).split(',').map(s => s.trim()).filter(Boolean)
-      }));
+      // ab.skillCards is maintained dynamically via renderSkillsAdminList / saveSkillModal
       currentData.footer = {
         bio: { vi: getInputValue('footer-bio-vi'), en: getInputValue('footer-bio-en') || getInputValue('footer-bio-vi') },
         copyright: { vi: getInputValue('footer-copy-vi'), en: getInputValue('footer-copy-en') || getInputValue('footer-copy-vi') }
@@ -4096,13 +4151,19 @@
       try {
         // Nén ảnh JPEG (quality: 0.85, max width/height 1200px)
         const canvas = activeCropper.getCroppedCanvas({
-          maxWidth: 1200,
-          maxHeight: 1200,
+          maxWidth: 1400,
+          maxHeight: 1400,
           imageSmoothingEnabled: true,
           imageSmoothingQuality: 'high'
         });
 
-        const base64Url = canvas.toDataURL('image/jpeg', 0.85);
+        let quality = 0.82;
+        let base64Url = canvas.toDataURL('image/jpeg', quality);
+        while (base64Url.length * 0.75 > 185 * 1024 && quality > 0.56) {
+          quality -= 0.08;
+          base64Url = canvas.toDataURL('image/jpeg', quality);
+        }
+        const kbSize = Math.round((base64Url.length * 0.75) / 1024);
         const base64Data = base64Url.split(',')[1];
         const prefix = currentCropOptions.prefix || 'img';
         const targetPath = `images/${prefix}-${Date.now()}.jpg`;
@@ -4110,7 +4171,7 @@
         showToast('Đang tải ảnh nén lên GitHub...', 'info');
         await uploadFileToGitHub(targetPath, base64Data, `upload cropped ${prefix} ${targetPath} via CMS`);
 
-        showToast('Đã tải ảnh lên GitHub thành công!', 'success');
+        showToast(`Đã nén thông minh (${kbSize} KB) & tải lên GitHub thành công!`, 'success');
 
         if (cropperCallback) {
           cropperCallback(targetPath, base64Url);
@@ -4433,6 +4494,8 @@
               </div>
             </div>
             <div class="item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveExp(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Đẩy lên trên"><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveExp(${index}, 1)" ${index === list.length - 1 ? 'disabled' : ''} title="Đẩy xuống dưới"><i class="fa-solid fa-arrow-down"></i></button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openExpEditModal(${exp.id})">
                 <i class="fa-solid fa-pen"></i> Sửa
               </button>
@@ -4589,7 +4652,7 @@
         return;
       }
 
-      container.innerHTML = list.map(p => {
+      container.innerHTML = list.map((p, index) => {
         const title = p.title ? (p.title.vi || p.title.en || '') : '';
         const badge = p.badge ? (p.badge.vi || '') : '';
         const role = p.role ? (p.role.vi || '') : '';
@@ -4610,6 +4673,9 @@
               </div>
             </div>
             <div class="item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveProject(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Đẩy lên vị trí đầu"><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveProject(${index}, 1)" ${index === list.length - 1 ? 'disabled' : ''} title="Đẩy xuống dưới"><i class="fa-solid fa-arrow-down"></i></button>
+              <a href="${(p.customPageUrl && p.customPageUrl.trim()) ? p.customPageUrl.trim() : ('case-study.html?id=' + p.id)}" target="_blank" class="btn btn-outline btn-sm" title="Xem trang riêng dự án"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
               <button type="button" class="btn btn-outline btn-sm" onclick="openProjectEditModal(${p.id})">
                 <i class="fa-solid fa-pen"></i> Sửa
               </button>
@@ -4658,6 +4724,7 @@
         setInputValue('proj-thumb-image', '');
         setInputValue('proj-video-url', '');
         setInputValue('proj-demo-url', '');
+        setInputValue('proj-custom-page-url', '');
         setInputValue('proj-highlights-vi', '');
         setInputValue('proj-highlights-en', '');
       } else {
@@ -4693,6 +4760,7 @@
         setInputValue('proj-thumb-image', p.bannerImage || '');
         setInputValue('proj-video-url', p.videoUrl || '');
         setInputValue('proj-demo-url', p.demoUrl || '');
+        setInputValue('proj-custom-page-url', p.customPageUrl || '');
         setInputValue('proj-filter-cat', p.filterCategory || 'auto');
         const fallbackKpis = (() => {
           const pool = JSON.stringify(p).toLowerCase();
@@ -4790,6 +4858,7 @@
         tools,
         videoUrl,
         demoUrl,
+        customPageUrl: getInputValue('proj-custom-page-url', ''),
         filterCategory: getInputValue('proj-filter-cat', 'auto'),
         kpiMetrics: [1,2,3].map(n => ({
           num: getInputValue('proj-kpi'+n+'-num'),
@@ -4852,7 +4921,7 @@
         return;
       }
 
-      container.innerHTML = list.map(c => {
+      container.innerHTML = list.map((c, index) => {
         const title = c.title ? (c.title.vi || c.title.en || '') : '';
         const badge = c.badgeType ? (c.badgeType.vi || '') : '';
         const org = c.organization ? (c.organization.vi || '') : '';
@@ -4875,6 +4944,8 @@
               </div>
             </div>
             <div class="item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveCert(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Đẩy lên ô lớn #1"><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveCert(${index}, 1)" ${index === list.length - 1 ? 'disabled' : ''} title="Đẩy xuống dưới"><i class="fa-solid fa-arrow-down"></i></button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openCertEditModal(${c.id})">
                 <i class="fa-solid fa-pen"></i> Sửa
               </button>
@@ -5092,7 +5163,7 @@
         return;
       }
 
-      container.innerHTML = list.map(a => {
+      container.innerHTML = list.map((a, index) => {
         const title = a.title ? (a.title.vi || a.title.en || '') : '';
         const badge = a.badgeType ? (a.badgeType.vi || '') : '';
         const role = a.role ? (a.role.vi || '') : '';
@@ -5115,6 +5186,8 @@
               </div>
             </div>
             <div class="item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveAct(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Đẩy lên trước"><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveAct(${index}, 1)" ${index === list.length - 1 ? 'disabled' : ''} title="Đẩy xuống sau"><i class="fa-solid fa-arrow-down"></i></button>
               <button type="button" class="btn btn-outline btn-sm" onclick="openActEditModal(${a.id})">
                 <i class="fa-solid fa-pen"></i> Sửa
               </button>
@@ -5364,6 +5437,340 @@
       }
     }
 
+    
+    /* -------------------------------------------------------------------
+       11. V8 ADMIN UPGRADES: REORDER HELPERS, UNLIMITED SKILLS,
+           TESTIMONIALS MANAGER & UNSAVED CHANGES GUARD
+    ------------------------------------------------------------------- */
+    let adminIsDirty = false;
+    let adminReadyForDirtyTrack = false;
+
+    function markAdminDirty() {
+      if (!adminReadyForDirtyTrack) return;
+      adminIsDirty = true;
+      const bar = document.getElementById('unsaved-changes-bar');
+      if (bar) bar.style.display = 'flex';
+    }
+
+    function clearAdminDirty() {
+      adminIsDirty = false;
+      adminReadyForDirtyTrack = true;
+      const bar = document.getElementById('unsaved-changes-bar');
+      if (bar) bar.style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dash = document.getElementById('view-dashboard');
+      if (dash) {
+        dash.addEventListener('input', (e) => {
+          if (e.target && e.target.id !== 'raw-json-editor') markAdminDirty();
+        });
+        dash.addEventListener('change', (e) => {
+          if (e.target && e.target.type !== 'file') markAdminDirty();
+        });
+      }
+      window.addEventListener('beforeunload', (e) => {
+        if (adminIsDirty && !isPublishing) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+    });
+
+    async function moveProject(index, direction) {
+      const list = currentData.projects || [];
+      const target = index + direction;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[index];
+      list[index] = list[target];
+      list[target] = tmp;
+      renderProjectsList();
+      showToast('Đang lưu thứ tự Dự án lên GitHub...', 'info');
+      await publishDataToGitHub();
+    }
+
+    async function moveCert(index, direction) {
+      const list = currentData.certificates || [];
+      const target = index + direction;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[index];
+      list[index] = list[target];
+      list[target] = tmp;
+      renderCertsList();
+      showToast('Đang lưu thứ tự Giải thưởng & Chứng chỉ lên GitHub...', 'info');
+      await publishDataToGitHub();
+    }
+
+    async function moveAct(index, direction) {
+      const list = currentData.activities || [];
+      const target = index + direction;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[index];
+      list[index] = list[target];
+      list[target] = tmp;
+      renderActsList();
+      showToast('Đang lưu thứ tự Hoạt động lên GitHub...', 'info');
+      await publishDataToGitHub();
+    }
+
+    // --- Unlimited Skill Cards CRUD ---
+    function renderSkillsAdminList() {
+      const container = document.getElementById('skills-list-container');
+      if (!container || !currentData) return;
+      if (!currentData.about) currentData.about = {};
+      const list = currentData.about.skillCards || [];
+      if (list.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-tertiary); font-size:0.9rem;">Chưa có thẻ kỹ năng nào.</p>';
+        return;
+      }
+      container.innerHTML = list.map((sk, idx) => {
+        const titleVi = sk.title ? (sk.title.vi || sk.title.en || '') : '';
+        const descVi = sk.desc ? (sk.desc.vi || '') : '';
+        const tools = Array.isArray(sk.tools) ? sk.tools.join(' • ') : '';
+        return `
+          <div class="item-card">
+            <div class="item-top">
+              <div class="item-thumb-placeholder icon-blue" style="width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+                <i class="${sk.icon || 'fa-solid fa-award'}"></i>
+              </div>
+              <div class="item-info">
+                <span class="item-badge">${sk.proof || 'Verified'}</span>
+                <h4 class="item-title">${titleVi}</h4>
+                <div class="item-subtitle">${tools || descVi.slice(0, 60)}</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveSkillCard(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Đẩy lên"><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveSkillCard(${idx}, 1)" ${idx === list.length - 1 ? 'disabled' : ''} title="Đẩy xuống"><i class="fa-solid fa-arrow-down"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openSkillEditModal(${idx})"><i class="fa-solid fa-pen"></i> Sửa</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteSkillCard(${idx})"><i class="fa-solid fa-trash"></i> Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSkillEditModal(idx) {
+      const modal = document.getElementById('modal-skill-editor');
+      const titleEl = document.getElementById('modal-skill-title');
+      const list = (currentData.about && currentData.about.skillCards) || [];
+      if (idx === null || idx === undefined || !list[idx]) {
+        titleEl.textContent = 'Thêm Thẻ Kỹ Năng Thực Chiến Mới';
+        setInputValue('sk-edit-idx', '');
+        setInputValue('sk-modal-proof', '+150% Hiệu suất');
+        setInputValue('sk-modal-icon', 'fa-solid fa-robot');
+        setInputValue('sk-modal-title-vi', '');
+        setInputValue('sk-modal-title-en', '');
+        setInputValue('sk-modal-desc-vi', '');
+        setInputValue('sk-modal-desc-en', '');
+        setInputValue('sk-modal-tools', '');
+      } else {
+        const sk = list[idx];
+        titleEl.textContent = 'Chỉnh Sửa Thẻ Kỹ Năng #' + (idx + 1);
+        setInputValue('sk-edit-idx', String(idx));
+        setInputValue('sk-modal-proof', sk.proof || '');
+        setInputValue('sk-modal-icon', sk.icon || 'fa-solid fa-bullhorn');
+        setInputValue('sk-modal-title-vi', sk.title ? (sk.title.vi || '') : '');
+        setInputValue('sk-modal-title-en', sk.title ? (sk.title.en || '') : '');
+        setInputValue('sk-modal-desc-vi', sk.desc ? (sk.desc.vi || '') : '');
+        setInputValue('sk-modal-desc-en', sk.desc ? (sk.desc.en || '') : '');
+        setInputValue('sk-modal-tools', Array.isArray(sk.tools) ? sk.tools.join(', ') : '');
+      }
+      modal.classList.add('active');
+    }
+
+    function closeSkillEditModal() {
+      document.getElementById('modal-skill-editor').classList.remove('active');
+    }
+
+    async function saveSkillModal(e) {
+      e.preventDefault();
+      if (!currentData.about) currentData.about = {};
+      if (!Array.isArray(currentData.about.skillCards)) currentData.about.skillCards = [];
+      const rawIdx = document.getElementById('sk-edit-idx').value;
+      const item = {
+        proof: getInputValue('sk-modal-proof', 'Verified'),
+        icon: getInputValue('sk-modal-icon', 'fa-solid fa-bullhorn'),
+        title: {
+          vi: getInputValue('sk-modal-title-vi'),
+          en: getInputValue('sk-modal-title-en') || getInputValue('sk-modal-title-vi')
+        },
+        desc: {
+          vi: getInputValue('sk-modal-desc-vi'),
+          en: getInputValue('sk-modal-desc-en') || getInputValue('sk-modal-desc-vi')
+        },
+        tools: getInputValue('sk-modal-tools').split(',').map(s => s.trim()).filter(Boolean)
+      };
+      if (rawIdx === '') currentData.about.skillCards.push(item);
+      else currentData.about.skillCards[Number(rawIdx)] = item;
+
+      closeSkillEditModal();
+      renderSkillsAdminList();
+      await publishDataToGitHub();
+    }
+
+    async function deleteSkillCard(idx) {
+      if (!confirm('Xóa thẻ kỹ năng này và cập nhật lên GitHub?')) return;
+      currentData.about.skillCards.splice(idx, 1);
+      renderSkillsAdminList();
+      await publishDataToGitHub();
+    }
+
+    async function moveSkillCard(idx, dir) {
+      const list = currentData.about.skillCards || [];
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[idx];
+      list[idx] = list[target];
+      list[target] = tmp;
+      renderSkillsAdminList();
+      await publishDataToGitHub();
+    }
+
+    // --- Testimonials / Endorsements CRUD ---
+    const ADMIN_DEFAULT_TESTIS = [
+      {
+        id: 1,
+        name: 'Ban Giảng Viên Chuyên Ngành',
+        role: { vi: 'Bộ môn Digital Marketing • FPT', en: 'Digital Marketing Faculty • FPT' },
+        badge: { vi: 'Tốt nghiệp Xuất Sắc', en: 'High Distinction' },
+        quote: {
+          vi: 'Minh Trí luôn thể hiện tinh thần chủ động cao trong vai trò Trưởng nhóm đồ án, nắm bắt nhanh tư duy IMC đa kênh và biết ứng dụng công cụ dữ liệu, AI hiện đại để nâng cao chất lượng thực thi.',
+          en: 'Minh Tri consistently demonstrates proactive leadership as Capstone Team Leader, mastering omnichannel IMC thinking while applying modern AI and analytics tools.'
+        }
+      },
+      {
+        id: 2,
+        name: 'Ban Điều Hành BBE Pegasus',
+        role: { vi: 'CLB Kinh doanh & Tiếng Anh • BTEC FPT', en: 'Business & English Club • BTEC FPT' },
+        badge: { vi: 'Phó Chủ tịch CLB', en: 'Vice President' },
+        quote: {
+          vi: 'Ở vị trí Phó Chủ tịch nhiệm kỳ I, Trí kết nối đội ngũ rất tốt, vừa giữ kỷ luật tiến độ công việc vừa truyền năng lượng tích cực trên sân khấu sự kiện và các buổi workshop kỹ năng.',
+          en: 'As Term I Vice President, Tri bridges operational discipline with inspiring stage presence across student workshops and major campus events.'
+        }
+      },
+      {
+        id: 3,
+        name: 'Cộng Sự Dự Án Khởi Nghiệp',
+        role: { vi: 'Đội thi Smart Mini Storage • Top 2 Chung kết', en: 'Smart Mini Storage Team • Runner-Up' },
+        badge: { vi: 'Á Quân Khởi Nghiệp', en: 'Startup Runner-Up' },
+        quote: {
+          vi: 'Khả năng phân tích bài toán thị trường kết hợp phong thái thuyết trình phản biện tự tin trước hội đồng giám khảo DNES của Trí là mảnh ghép quan trọng giúp đội giành ngôi Á Quân.',
+          en: 'Tri’s sharp market structuring and confident Q&A pitching before DNES judges played a pivotal role in securing our Runner-Up finish.'
+        }
+      }
+    ];
+
+    function renderTestisAdminList() {
+      const container = document.getElementById('testis-list-container');
+      if (!container || !currentData) return;
+      if (!Array.isArray(currentData.testimonials) || currentData.testimonials.length === 0) {
+        currentData.testimonials = JSON.parse(JSON.stringify(ADMIN_DEFAULT_TESTIS));
+      }
+      const list = currentData.testimonials;
+      container.innerHTML = list.map((t, idx) => {
+        const roleVi = t.role ? (t.role.vi || t.role.en || '') : '';
+        const badgeVi = t.badge ? (t.badge.vi || '') : '';
+        const qVi = t.quote ? (t.quote.vi || '') : '';
+        return `
+          <div class="item-card">
+            <div class="item-top">
+              <div class="item-thumb-placeholder icon-purple" style="width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+                <i class="fa-solid fa-quote-left"></i>
+              </div>
+              <div class="item-info">
+                ${badgeVi ? `<span class="item-badge">${badgeVi}</span>` : ''}
+                <h4 class="item-title">${t.name || ''}</h4>
+                <div class="item-subtitle">${roleVi} — “${qVi.slice(0, 65)}...”</div>
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveTesti(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Đẩy lên"><i class="fa-solid fa-arrow-up"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveTesti(${idx}, 1)" ${idx === list.length - 1 ? 'disabled' : ''} title="Đẩy xuống"><i class="fa-solid fa-arrow-down"></i></button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openTestiEditModal(${idx})"><i class="fa-solid fa-pen"></i> Sửa</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTesti(${idx})"><i class="fa-solid fa-trash"></i> Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openTestiEditModal(idx) {
+      const modal = document.getElementById('modal-testi-editor');
+      const titleEl = document.getElementById('modal-testi-title');
+      const list = currentData.testimonials || [];
+      if (idx === null || idx === undefined || !list[idx]) {
+        titleEl.textContent = 'Thêm Nhận Xét / Đánh Giá Mới';
+        setInputValue('testi-edit-idx', '');
+        setInputValue('testi-modal-name', '');
+        setInputValue('testi-modal-badge-vi', 'Đối tác / Giảng viên');
+        setInputValue('testi-modal-role-vi', '');
+        setInputValue('testi-modal-role-en', '');
+        setInputValue('testi-modal-quote-vi', '');
+        setInputValue('testi-modal-quote-en', '');
+      } else {
+        const t = list[idx];
+        titleEl.textContent = 'Chỉnh Sửa Nhận Xét #' + (idx + 1);
+        setInputValue('testi-edit-idx', String(idx));
+        setInputValue('testi-modal-name', t.name || '');
+        setInputValue('testi-modal-badge-vi', t.badge ? (t.badge.vi || '') : '');
+        setInputValue('testi-modal-role-vi', t.role ? (t.role.vi || '') : '');
+        setInputValue('testi-modal-role-en', t.role ? (t.role.en || '') : '');
+        setInputValue('testi-modal-quote-vi', t.quote ? (t.quote.vi || '') : '');
+        setInputValue('testi-modal-quote-en', t.quote ? (t.quote.en || '') : '');
+      }
+      modal.classList.add('active');
+    }
+
+    function closeTestiEditModal() {
+      document.getElementById('modal-testi-editor').classList.remove('active');
+    }
+
+    async function saveTestiModal(e) {
+      e.preventDefault();
+      if (!Array.isArray(currentData.testimonials)) currentData.testimonials = [];
+      const rawIdx = document.getElementById('testi-edit-idx').value;
+      const badgeText = getInputValue('testi-modal-badge-vi');
+      const item = {
+        id: Date.now(),
+        name: getInputValue('testi-modal-name'),
+        badge: { vi: badgeText, en: badgeText },
+        role: {
+          vi: getInputValue('testi-modal-role-vi'),
+          en: getInputValue('testi-modal-role-en') || getInputValue('testi-modal-role-vi')
+        },
+        quote: {
+          vi: getInputValue('testi-modal-quote-vi'),
+          en: getInputValue('testi-modal-quote-en') || getInputValue('testi-modal-quote-vi')
+        }
+      };
+      if (rawIdx === '') currentData.testimonials.push(item);
+      else currentData.testimonials[Number(rawIdx)] = item;
+
+      closeTestiEditModal();
+      renderTestisAdminList();
+      await publishDataToGitHub();
+    }
+
+    async function deleteTesti(idx) {
+      if (!confirm('Xóa lời nhận xét này và cập nhật lên GitHub?')) return;
+      currentData.testimonials.splice(idx, 1);
+      renderTestisAdminList();
+      await publishDataToGitHub();
+    }
+
+    async function moveTesti(idx, dir) {
+      const list = currentData.testimonials || [];
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[idx];
+      list[idx] = list[target];
+      list[target] = tmp;
+      renderTestisAdminList();
+      await publishDataToGitHub();
+    }
+
+    
     /* -------------------------------------------------------------------
        10. TOAST MESSAGES
     ------------------------------------------------------------------- */

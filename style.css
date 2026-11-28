@@ -5017,3 +5017,440 @@ html[data-theme="dark"] .eric-ai-sparkle {
 
 
 
+
+
+/* ==========================================================================
+   V8 ENHANCEMENTS: SKELETON SHIMMER, TESTIMONIALS, HR 1-PAGE SUMMARY,
+   DEDICATED CASE STUDY PAGE, HR QUICK CHIPS & PRINT-READY A4
+   ========================================================================== */
+
+/* 1. Skeleton Shimmer & Progressive Image Loading (Zero CLS) */
+@keyframes skeletonShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer,
+.award-img-box,
+.act-img-wrapper,
+.arch-card-preview {
+  background-image: linear-gradient(90deg, rgba(148, 163, 184, 0.12) 25%, rgba(148, 163, 184, 0.24) 50%, rgba(148, 163, 184, 0.12) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s ease-in-out infinite;
+}
+
+.award-img-box.img-loaded,
+.act-img-wrapper.img-loaded,
+.arch-card-preview.img-loaded {
+  animation: none;
+  background-image: none;
+}
+
+.award-img-box img,
+.act-img-wrapper img,
+.arch-card-preview img {
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. Testimonials / Endorsements Bento Section */
+.testimonials-section {
+  padding-top: 24px;
+  padding-bottom: 56px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.testi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 24px;
+  border-radius: 26px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  position: relative;
+  gap: 18px;
+}
+
+.testi-quote-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--accent-apple, #0071e3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.testi-badge-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+[data-theme="dark"] .testi-badge-pill {
+  color: #34d399;
+}
+
+.testi-quote-text {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-main);
+  font-style: italic;
+  margin: 0;
+}
+
+.testi-author-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.testi-avatar-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0071e3, #38bdf8);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.testi-author-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.testi-author-role {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+/* 3. Temporary HR 1-Page Summary Button & Executive Modal */
+.hr-summary-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-style: dashed !important;
+  border-color: rgba(0, 113, 227, 0.42) !important;
+  color: var(--accent-apple, #0071e3) !important;
+}
+
+.hr-summary-trigger-btn:hover {
+  background: rgba(0, 113, 227, 0.08) !important;
+}
+
+.hr-summary-modal-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) scale(0.96);
+  width: min(920px, 94vw);
+  max-height: 88dvh;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 28px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+  z-index: 2040 !important;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hr-summary-modal-box.active {
+  display: flex;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hr-summary-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+
+.hr-summary-scroll {
+  padding: 28px 32px 36px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.hr-exec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.hr-exec-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hr-exec-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-apple, #0071e3);
+}
+
+.hr-exec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.hr-exec-block {
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.hr-exec-block h4 {
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-apple, #0071e3);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hr-exec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* 4. Dedicated Case Study Page & Dual Card Action Buttons */
+.project-v2-footer-dual {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.btn-case-page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-case-page-link:hover {
+  background: var(--accent-apple, #0071e3);
+  border-color: var(--accent-apple, #0071e3);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.cs-hero-section {
+  padding-top: 112px;
+  padding-bottom: 48px;
+}
+
+.cs-hero-card {
+  padding: 36px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.cs-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.cs-kpi-box {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.cs-kpi-box strong {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #60a5fa;
+}
+
+.cs-kpi-box span {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cs-detail-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.cs-section-card {
+  padding: 28px;
+  border-radius: 26px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.cs-nav-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* 5. HR 1-Click Quick Message Chips on Contact Form */
+.hr-quick-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.hr-quick-chips-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hr-chip-btn {
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.hr-chip-btn:hover {
+  border-color: var(--accent-apple, #0071e3);
+  color: var(--accent-apple, #0071e3);
+  background: rgba(0, 113, 227, 0.06);
+}
+
+/* 6. Responsive Mobile Rules for V8 Components */
+@media (max-width: 768px) {
+  .testimonials-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .testimonials-grid::-webkit-scrollbar { display: none; }
+  .testi-card {
+    flex: 0 0 85vw;
+    max-width: 330px;
+    scroll-snap-align: start;
+    padding: 20px 18px;
+  }
+  .hr-exec-head { flex-direction: column; align-items: flex-start; }
+  .hr-exec-grid { grid-template-columns: 1fr; }
+  .hr-summary-scroll { padding: 18px 16px 26px; }
+  .hr-summary-topbar { flex-wrap: wrap; padding: 12px 16px; }
+  .project-v2-footer-dual { grid-template-columns: 1fr; }
+  .cs-hero-card { padding: 22px 18px; }
+  .cs-kpi-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cs-detail-layout { grid-template-columns: 1fr; }
+  .cs-nav-switcher { grid-template-columns: 1fr; }
+}
+
+/* 7. Clean A4 Print Stylesheet (@media print) */
+@media print {
+  .site-header,
+  .mobile-drawer,
+  .mobile-floating-dock,
+  .back-to-top-btn,
+  .eric-ai-fab,
+  .eric-ai-panel,
+  .cmd-palette-box,
+  .cmd-palette-backdrop,
+  .scroll-progress,
+  .hr-summary-topbar,
+  #toast-container {
+    display: none !important;
+  }
+
+  body.printing-hr-summary > *:not(#hr-summary-modal) {
+    display: none !important;
+  }
+
+  body.printing-hr-summary #hr-summary-modal {
+    display: block !important;
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body.printing-hr-summary .hr-summary-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}

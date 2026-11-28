@@ -9,11 +9,8 @@
 // Global state for active language and open modals
 let currentLang = 'vi';
 let currentOpenProjectId = null;
-  clearDeepLinkParam('project');
 let currentOpenActivityId = null;
-  clearDeepLinkParam('act');
 let currentOpenCertId = null;
-  clearDeepLinkParam('cert');
 let portfolioData = null;
 
 // Embedded fallback data (in case data.json is blocked by local file:// CORS)
@@ -1689,6 +1686,7 @@ function applyLanguage(lang) {
   // 6. Re-render dynamic sections with new language
   if (portfolioData) {
     renderAllDynamicSections();
+  if (typeof window.onPortfolioLangChange === "function") window.onPortfolioLangChange(currentLang);
   }
 
   // 7. Live re-render currently active modal if open
@@ -1877,6 +1875,7 @@ function renderAllDynamicSections() {
   renderAboutDynamic();
   renderFooterAndSocialsDynamic();
   renderPageHeadersDynamic();
+  renderTestimonialsDynamic();
   // renderHighlightsGrid(); // Loai bo 4 the metric cards
   renderExperienceTimeline();
   renderProjectsGrid();
@@ -2018,23 +2017,40 @@ function renderAboutDynamic() {
     if (d && strs[2].desc) d.textContent = strs[2].desc[currentLang] || strs[2].desc.vi;
   }
 
-  // Dynamic 3 Skill Matrix Proof Cards
+  // Dynamic Unlimited Skill Matrix Proof Cards
   if (Array.isArray(ab.skillCards) && ab.skillCards.length > 0) {
-    const cardsDom = document.querySelectorAll('.skills-bento-matrix .skill-v2-card');
-    ab.skillCards.forEach((sc, idx) => {
-      const cardEl = cardsDom[idx];
-      if (!cardEl) return;
-      const proofEl = cardEl.querySelector('.skill-proof-tag');
-      if (proofEl && sc.proof) proofEl.textContent = sc.proof;
-      const h4El = cardEl.querySelector('h4');
-      if (h4El && sc.title) h4El.textContent = sc.title[currentLang] || sc.title.vi || '';
-      const pEl = cardEl.querySelector('p');
-      if (pEl && sc.desc) pEl.textContent = sc.desc[currentLang] || sc.desc.vi || '';
-      const toolsWrap = cardEl.querySelector('.skill-tools');
-      if (toolsWrap && Array.isArray(sc.tools) && sc.tools.length > 0) {
-        toolsWrap.innerHTML = sc.tools.map(t => `<span class="tool-pill">${t}</span>`).join('');
-      }
-    });
+    const matrixEl = document.querySelector('.skills-bento-matrix');
+    if (matrixEl) {
+      const pickSkillIcon = (sc, i) => {
+        if (sc.icon) return sc.icon;
+        const txt = JSON.stringify(sc).toLowerCase();
+        if (txt.includes('video') || txt.includes('tiktok') || txt.includes('capcut')) return 'fa-solid fa-clapperboard';
+        if (txt.includes('seo') || txt.includes('ga4') || txt.includes('excel')) return 'fa-solid fa-magnifying-glass-chart';
+        if (txt.includes('ai') || txt.includes('agent')) return 'fa-solid fa-robot';
+        if (txt.includes('mc') || txt.includes('speaking') || txt.includes('thuyết trình')) return 'fa-solid fa-microphone-lines';
+        if (txt.includes('canva') || txt.includes('brand')) return 'fa-solid fa-palette';
+        const defaults = ['fa-solid fa-bullhorn', 'fa-solid fa-clapperboard', 'fa-solid fa-magnifying-glass-chart', 'fa-solid fa-robot', 'fa-solid fa-users-gear', 'fa-solid fa-microphone-lines'];
+        return defaults[i % defaults.length];
+      };
+      matrixEl.innerHTML = ab.skillCards.map((sc, idx) => {
+        const title = (sc.title && (sc.title[currentLang] || sc.title.vi)) || '';
+        const desc = (sc.desc && (sc.desc[currentLang] || sc.desc.vi)) || '';
+        const toolsHtml = (Array.isArray(sc.tools) ? sc.tools : []).map(t => `<span class="tool-pill">${t}</span>`).join('');
+        return `
+          <div class="skill-v2-card bento-card v2-anim in-view">
+            <div class="skill-v2-top">
+              <div class="skill-v2-icon"><i class="${pickSkillIcon(sc, idx)}"></i></div>
+              <span class="skill-proof-tag">${sc.proof || 'Verified'}</span>
+            </div>
+            <div>
+              <h4>${title}</h4>
+              <p>${desc}</p>
+            </div>
+            <div class="skill-tools">${toolsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
   }
 
   // Dynamic macOS Tool Dock & Infinite Marquee Band from data.json (ab.marqueeTools)
@@ -2863,6 +2879,7 @@ function openProjectModal(projectId) {
 
 function closeProjectModal() {
   currentOpenProjectId = null;
+  clearDeepLinkParam('project');
   const modal = document.getElementById('project-modal');
   const backdrop = document.getElementById('project-modal-backdrop');
 
@@ -3049,6 +3066,7 @@ function openActivityModal(activityId) {
 
 function closeActivityModal() {
   currentOpenActivityId = null;
+  clearDeepLinkParam('act');
   const modal = document.getElementById('activity-modal');
   const backdrop = document.getElementById('activity-modal-backdrop');
 
@@ -3236,6 +3254,7 @@ function openCertificateModal(certId) {
 
 function closeCertificateModal() {
   currentOpenCertId = null;
+  clearDeepLinkParam('cert');
   const modal = document.getElementById('certificate-modal');
   const backdrop = document.getElementById('certificate-modal-backdrop');
 
@@ -3565,6 +3584,84 @@ function normalizeExternalUrl(raw) {
 }
 
 
+
+const DEFAULT_TESTIMONIALS = [
+  {
+    id: 1,
+    name: 'Ban Giảng Viên Chuyên Ngành',
+    role: { vi: 'Bộ môn Digital Marketing • FPT', en: 'Digital Marketing Faculty • FPT' },
+    badge: { vi: 'Tốt nghiệp Xuất Sắc', en: 'High Distinction' },
+    quote: {
+      vi: 'Minh Trí luôn thể hiện tinh thần chủ động cao trong vai trò Trưởng nhóm đồ án, nắm bắt nhanh tư duy IMC đa kênh và biết ứng dụng công cụ dữ liệu, AI hiện đại để nâng cao chất lượng thực thi.',
+      en: 'Minh Tri consistently demonstrates proactive leadership as Capstone Team Leader, mastering omnichannel IMC thinking while applying modern AI and analytics tools.'
+    }
+  },
+  {
+    id: 2,
+    name: 'Ban Điều Hành BBE Pegasus',
+    role: { vi: 'CLB Kinh doanh & Tiếng Anh • BTEC FPT', en: 'Business & English Club • BTEC FPT' },
+    badge: { vi: 'Phó Chủ tịch CLB', en: 'Vice President' },
+    quote: {
+      vi: 'Ở vị trí Phó Chủ tịch nhiệm kỳ I, Trí kết nối đội ngũ rất tốt, vừa giữ kỷ luật tiến độ công việc vừa truyền năng lượng tích cực trên sân khấu sự kiện và các buổi workshop kỹ năng.',
+      en: 'As Term I Vice President, Tri bridges operational discipline with inspiring stage presence across student workshops and major campus events.'
+    }
+  },
+  {
+    id: 3,
+    name: 'Cộng Sự Dự Án Khởi Nghiệp',
+    role: { vi: 'Đội thi Smart Mini Storage • Top 2 Chung kết', en: 'Smart Mini Storage Team • Runner-Up' },
+    badge: { vi: 'Á Quân Khởi Nghiệp', en: 'Startup Runner-Up' },
+    quote: {
+      vi: 'Khả năng phân tích bài toán thị trường kết hợp phong thái thuyết trình phản biện tự tin trước hội đồng giám khảo DNES của Trí là mảnh ghép quan trọng giúp đội giành ngôi Á Quân.',
+      en: 'Tri’s sharp market structuring and confident Q&A pitching before DNES judges played a pivotal role in securing our Runner-Up finish.'
+    }
+  }
+];
+
+function renderTestimonialsDynamic() {
+  const sec = document.getElementById('testimonials-section');
+  const grid = document.getElementById('testimonials-grid');
+  if (!sec || !grid) return;
+
+  const cfg = (portfolioData && portfolioData.testimonialsConfig) || {};
+  if (cfg.enabled === false) {
+    sec.style.display = 'none';
+    return;
+  }
+  sec.style.display = '';
+
+  const list = (portfolioData && Array.isArray(portfolioData.testimonials) && portfolioData.testimonials.length > 0)
+    ? portfolioData.testimonials
+    : DEFAULT_TESTIMONIALS;
+
+  grid.innerHTML = list.map(t => {
+    const quote = (t.quote && (t.quote[currentLang] || t.quote.vi)) || '';
+    const role = (t.role && (t.role[currentLang] || t.role.vi)) || '';
+    const badge = (t.badge && (t.badge[currentLang] || t.badge.vi)) || '';
+    const name = t.name || '';
+    const initials = name.split(/\s+/).slice(-2).map(w => w.charAt(0).toUpperCase()).join('') || 'ĐMT';
+    return `
+      <article class="testi-card bento-card v2-anim in-view">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <span class="testi-quote-icon"><i class="fa-solid fa-quote-left"></i></span>
+            ${badge ? `<span class="testi-badge-pill"><i class="fa-solid fa-circle-check"></i> ${badge}</span>` : ''}
+          </div>
+          <p class="testi-quote-text">“${quote}”</p>
+        </div>
+        <div class="testi-author-row">
+          <div class="testi-avatar-badge">${initials}</div>
+          <div>
+            <h4 class="testi-author-name">${name}</h4>
+            <p class="testi-author-role">${role}</p>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+  if (typeof window.refreshAllSwipeIndicators === 'function') window.refreshAllSwipeIndicators();
+}
+
 function renderPageHeadersDynamic() {
   if (!portfolioData || !portfolioData.pageHeaders) return;
   const ph = portfolioData.pageHeaders;
@@ -3673,6 +3770,17 @@ function renderFooterAndSocialsDynamic() {
       el.rel = 'noopener noreferrer';
     }
   });
+
+  // Sync Optional Calendar Booking Button on Contact Page
+  const bookingBtn = document.getElementById('contact-booking-btn');
+  const bookingLbl = document.getElementById('contact-booking-label-text');
+  const bUrl = (portfolioData && portfolioData.contactConfig && portfolioData.contactConfig.bookingUrl || '').trim();
+  const bTxt = (portfolioData && portfolioData.contactConfig && portfolioData.contactConfig.bookingLabel || '').trim();
+  if (bookingBtn) {
+    bookingBtn.style.display = bUrl ? '' : 'none';
+    if (bUrl) bookingBtn.href = /^https?:\/\//i.test(bUrl) ? bUrl : ('https://' + bUrl);
+    if (bookingLbl) bookingLbl.textContent = bTxt || (currentLang === 'en' ? 'Book 15m Call' : 'Đặt lịch hẹn 15p');
+  }
 
   // Sync QR / vCard trigger buttons
   document.querySelectorAll('.dyn-qr-btn').forEach(el => {

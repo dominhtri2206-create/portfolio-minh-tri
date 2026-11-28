@@ -38,7 +38,7 @@
     "image": "https://dominhtri.id.vn/avatar.jpg",
     "sameAs": [
       "https://www.linkedin.com/in/dominhtri2206",
-      "https://www.facebook.com/dominhtri2206",
+      "https://www.facebook.com/EricDo.102",
       "https://github.com/dominhtri2206-create"
     ],
     "telephone": "+84-934-454-099",
@@ -163,7 +163,7 @@
     </ul>
 
     <div class="drawer-footer">
-      <button type="button" class="btn btn-outline w-100 mb-2 dyn-qr-btn" onclick="closeDrawerSafe(); openBusinessCardModal();">
+      <button type="button" class="btn btn-outline w-100 mb-2 dyn-qr-btn" onclick="closeDrawerSafe(); openBusinessCardModal();" style="display:none;">
         <i class="fa-solid fa-qrcode"></i> <span data-i18n="qr.btn_open_card">Danh thiếp QR (.vcf)</span>
       </button>
       <a href="CV_DoMinhTri.pdf" target="_blank" class="btn btn-outline w-100 mb-2 cv-dynamic-link" download="CV_DoMinhTri.pdf">
@@ -277,7 +277,7 @@
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-marker"></div>
-                <span class="timeline-badge" data-i18n="about.edu_btec_badge">09/2025 – Hiện tại</span>
+                <span class="timeline-badge" data-i18n="about.edu_btec_badge">2024 – 2026 (Hiện tại)</span>
                 <h4 class="timeline-title" id="edu1-school-title">Cao đẳng Anh Quốc BTEC FPT Đà Nẵng</h4>
                 <p class="timeline-major" data-i18n="about.edu_btec_major">Chuyên ngành: <strong>Quản trị Kinh doanh (Business Administration)</strong></p>
                 <p class="timeline-desc" data-i18n="about.edu_btec_desc">
@@ -287,9 +287,9 @@
 
               <div class="timeline-item">
                 <div class="timeline-marker"></div>
-                <span class="timeline-badge" data-i18n="about.edu_poly_badge">09/2023 – 09/2025</span>
+                <span class="timeline-badge" data-i18n="about.edu_poly_badge">2023 – 2025</span>
                 <h4 class="timeline-title">
-                  <span id="edu2-school-name">FPT Polyschool Bình Định</span>
+                  <span id="edu2-school-name">FPT Polyschool Đà Nẵng</span>
                   <span class="honor-pill"><i class="fa-solid fa-trophy"></i> <span data-i18n="about.edu_poly_pill">Tốt nghiệp Xuất Sắc</span></span>
                 </h4>
                 <p class="timeline-major" data-i18n="about.edu_poly_major">Chuyên ngành: <strong>Digital Marketing</strong></p>
@@ -389,6 +389,20 @@
         </div>
       </div>
     </section>
+    
+    <!-- ==================== ĐÁNH GIÁ & NHẬN XÉT THỰC TẾ (TESTIMONIALS) ==================== -->
+    <section class="section testimonials-section" id="testimonials-section">
+      <div class="container">
+        <div class="section-header text-center v2-anim">
+          <span class="section-eyebrow"><i class="fa-solid fa-quote-left"></i> <span data-i18n="testi.tag">Góc nhìn khách quan</span></span>
+          <h2 class="section-title" data-i18n="testi.title">Đánh Giá &amp; Nhận Xét Thực Tế</h2>
+          <p class="section-subtitle" data-i18n="testi.sub">
+            Ghi nhận từ giảng viên chuyên môn, cộng sự Ban Điều Hành CLB và các thành viên đồng hành trong dự án thực chiến.
+          </p>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+      </div>
+    </section>
     <div class="next-chapter-wrap ">
       <div class="container">
         <a href="experience.html" class="next-chapter-card v2-anim">
@@ -416,10 +430,10 @@
         <div class="footer-social-row">
           <a href="mailto:contact@dominhtri.id.vn" class="minimal-pill-link dyn-email-link" title="Gửi Email"><i class="fa-solid fa-envelope"></i> <span>Email</span></a>
           <a href="https://zalo.me/0934454099" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-zalo dyn-zalo-link" title="Chat Zalo"><i class="fa-solid fa-comment-dots"></i> <span>Zalo</span></a>
-          <a href="https://www.facebook.com/dominhtri2206" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-fb dyn-facebook-link" title="Facebook"><i class="fa-brands fa-facebook"></i> <span>Facebook</span></a>
+          <a href="https://www.facebook.com/EricDo.102" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-fb dyn-facebook-link" title="Facebook"><i class="fa-brands fa-facebook"></i> <span>Facebook</span></a>
           <a href="https://www.linkedin.com/in/dominhtri2206" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-li dyn-linkedin-link" title="LinkedIn"><i class="fa-brands fa-linkedin"></i> <span>LinkedIn</span></a>
           <a href="https://github.com/dominhtri2206-create" target="_blank" rel="noopener noreferrer" class="minimal-pill-link pill-gh dyn-github-link" title="GitHub"><i class="fa-brands fa-github"></i> <span>GitHub</span></a>
-          <button type="button" class="minimal-pill-link minimal-pill-qr dyn-qr-btn" onclick="openBusinessCardModal()"><i class="fa-solid fa-qrcode"></i> <span data-i18n="qr.pill_label">Mã QR / vCard</span></button>
+          <button type="button" class="minimal-pill-link minimal-pill-qr dyn-qr-btn" onclick="openBusinessCardModal()" style="display:none;"><i class="fa-solid fa-qrcode"></i> <span data-i18n="qr.pill_label">Mã QR / vCard</span></button>
         </div>
       </div>
 
@@ -463,7 +477,7 @@
       <i class="fa-solid fa-comment-dots"></i>
       <span data-i18n="dock.zalo">Zalo</span>
     </a>
-    <button type="button" class="dock-action-btn dock-qr dyn-qr-btn" onclick="openBusinessCardModal()">
+    <button type="button" class="dock-action-btn dock-qr dyn-qr-btn" onclick="openBusinessCardModal()" style="display:none;">
       <i class="fa-solid fa-qrcode"></i>
       <span data-i18n="dock.qr">Mã QR</span>
     </button>
