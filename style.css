@@ -17,8 +17,17 @@
   --bg-keynote-subtle: #20202A;
   --text-main: #1D1D1F;
   --text-secondary: #515154;
-  --text-tertiary: #86868B;
+  --text-tertiary: #6E6E73;
   --text-inverse: #F5F5F7;
+
+  /* Semantic Aliases */
+  --bg-surface: var(--bg-card);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --color-primary: var(--accent-apple);
+  --text-muted: var(--text-tertiary);
+  --text-primary: var(--text-main);
+  --radius-xl: var(--radius-bento);
+  --shadow-sm: var(--shadow-apple);
 
   /* 10% Electric Apple Blue + Championship Gold (Awards Only) */
   --accent-apple: #0071E3;
@@ -72,9 +81,12 @@ html[data-theme="dark"] {
 
   --text-main: #F5F5F7;
   --text-secondary: #A1A1AA;
-  --text-tertiary: #71717A;
+  --text-tertiary: #9898A2;
 
+  --accent-apple: #2997FF;
+  --accent-apple-hover: #40A9FF;
   --accent-apple-subtle: rgba(10, 132, 255, 0.16);
+  --border-color: rgba(255, 255, 255, 0.12);
   --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
   --border-strong: 1px solid rgba(255, 255, 255, 0.15);
   --shadow-apple: 0 10px 30px -6px rgba(0, 0, 0, 0.55);
@@ -1615,6 +1627,11 @@ html[data-theme="dark"] .honor-pill { color: var(--accent-gold-bright); }
   font-size: 0.87rem;
   color: rgba(245, 245, 247, 0.68);
   line-height: 1.56;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* 3 KPI Metric Strip on Card Front */
@@ -2475,6 +2492,8 @@ textarea.form-control { min-height: 105px; resize: vertical; }
   transform: translate(-50%, -50%) scale(0.95);
   width: 90%;
   max-width: 420px;
+  max-height: 88dvh;
+  overflow-y: auto;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
@@ -3058,44 +3077,18 @@ textarea.form-control { min-height: 105px; resize: vertical; }
   pointer-events: none;
 }
 
-/* 4. BLUEPRINT CROSSHAIR ACCENTS */
+/* 4. BLUEPRINT CROSSHAIR ACCENTS (Removed conflicting ::after so Mouse Spotlight works cleanly) */
 .bento-card {
   position: relative;
 }
 
-.bento-card::after {
-  content: "+";
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  font-family: monospace;
-  font-size: 13px;
-  color: var(--text-tertiary);
-  opacity: 0.35;
-  pointer-events: none;
-  font-weight: 700;
-}
-
-/* 5. POP-OUT & BADGE ON CASE STUDY CARDS */
+/* 5. POP-OUT & BADGE ON CASE STUDY CARDS (Hidden to avoid overflow:hidden clipping) */
 .project-v2-card {
   position: relative;
 }
 
 .project-v2-card::before {
-  content: "CASE STUDY 2026";
-  position: absolute;
-  top: -10px;
-  right: 20px;
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  background: linear-gradient(135deg, #ff6b35, #ea580c);
-  color: #ffffff;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.35);
-  z-index: 5;
+  display: none;
 }
 
 /* RESPONSIVE FOR NEW BEHANCE MODULES (< 768px) */
@@ -3607,7 +3600,7 @@ body {
 }
 
 .subpage-top-spacer {
-  padding-top: 96px;
+  padding-top: 16px;
 }
 
 @media (max-width: 768px) {
@@ -5159,7 +5152,8 @@ html[data-theme="dark"] .eric-ai-sparkle {
   background: rgba(0, 113, 227, 0.08) !important;
 }
 
-.hr-summary-modal-box {
+.hr-summary-modal-box,
+#hr-summary-modal {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -5172,13 +5166,18 @@ html[data-theme="dark"] .eric-ai-sparkle {
   border: 1px solid var(--border-color);
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
   z-index: 2040 !important;
-  display: none;
+  display: flex;
   flex-direction: column;
   overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-apple), transform 0.28s var(--ease-apple);
 }
 
-.hr-summary-modal-box.active {
-  display: flex;
+.hr-summary-modal-box.active,
+#hr-summary-modal.active {
+  opacity: 1;
+  pointer-events: auto;
   transform: translate(-50%, -50%) scale(1);
 }
 
@@ -5388,6 +5387,13 @@ html[data-theme="dark"] .eric-ai-sparkle {
   background: rgba(0, 113, 227, 0.06);
 }
 
+.hr-chip-btn.active {
+  background: var(--accent-apple);
+  border-color: var(--accent-apple);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px var(--accent-apple-glow);
+}
+
 /* 6. Responsive Mobile Rules for V8 Components */
 @media (max-width: 768px) {
   .testimonials-grid {
@@ -5417,6 +5423,183 @@ html[data-theme="dark"] .eric-ai-sparkle {
   .cs-nav-switcher { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   V9 UI/UX POLISH: DESKTOP SPACING, PAGE TITLES, REDUCED MOTION & MOBILE UX
+   ========================================================================== */
+
+/* 1. Dedicated Subpage Title H1 Typography */
+.page-title,
+.page-title h1 {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+/* 2. Desktop-Only Architecture (>= 769px) */
+@media (min-width: 769px) {
+  .projects-standalone-section,
+  .cs-hero-section {
+    margin-top: -88px;
+  }
+
+  .macos-dock-wrapper {
+    display: flex;
+  }
+
+  .tool-marquee-band {
+    display: none;
+  }
+
+  .cs-detail-layout > div:last-child {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+}
+
+/* 3. Mobile UX Refinements (<= 768px) */
+@media (max-width: 768px) {
+  .macos-dock-wrapper {
+    display: none !important;
+  }
+
+  .tool-marquee-band {
+    display: block !important;
+  }
+
+  /* Move Toast to Top Below Floating Header */
+  .toast-container {
+    top: calc(70px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    z-index: 2100 !important;
+  }
+
+  /* Sync Floating Launcher & Back-to-Top with Mobile Dock Visibility */
+  .eric-ai-launcher,
+  .back-to-top-btn {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    transition: bottom 0.3s var(--ease-apple), opacity 0.25s ease, transform 0.25s var(--ease-apple);
+  }
+
+  body.dock-visible .eric-ai-launcher,
+  body.dock-visible .back-to-top-btn {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.eric-ai-open .eric-ai-launcher {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(12px) scale(0.92) !important;
+  }
+
+  /* Raise Mobile Header Icon Buttons */
+  .theme-toggle-btn,
+  .menu-toggle,
+  .cmd-search-trigger {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  /* Expand Touch Hit-Areas (>= 44px) */
+  .swipe-dot {
+    position: relative;
+  }
+
+  .swipe-dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  .lightbox-zoom-btn,
+  .eric-ai-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .hero-slider-arrow {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  /* Full-Row Hero HR Summary CTA */
+  #hero-hr-summary-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Full-Bleed Horizontal Snap Carousels */
+  .awards-bento-grid,
+  .activities-grid,
+  .testimonials-grid {
+    margin-inline: -16px !important;
+    padding-inline: 16px !important;
+    scroll-padding-inline: 16px !important;
+  }
+}
+
+/* 4. Compact Mobile Refinements (<= 480px) */
+@media (max-width: 480px) {
+  #desktop-lang-switcher {
+    display: none !important;
+  }
+
+  .theme-toggle-btn,
+  .menu-toggle,
+  .cmd-search-trigger {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .hr-summary-topbar {
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 0.82rem;
+  }
+
+  .hr-summary-topbar .btn,
+  .hr-summary-topbar button {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+}
+
+/* 5. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tool-marquee-track {
+    animation: none !important;
+  }
+}
+
 /* 7. Clean A4 Print Stylesheet (@media print) */
 @media print {
   .site-header,
@@ -5439,6 +5622,8 @@ html[data-theme="dark"] .eric-ai-sparkle {
 
   body.printing-hr-summary #hr-summary-modal {
     display: block !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
     position: static !important;
     transform: none !important;
     width: 100% !important;

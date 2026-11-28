@@ -741,6 +741,7 @@
       .header-pill {
         padding: 8px 12px !important;
         gap: 8px !important;
+        flex-wrap: nowrap !important;
       }
       .brand-title {
         font-size: 1rem !important;
@@ -749,10 +750,15 @@
         display: none !important;
       }
       .header-actions {
-        width: 100% !important;
-        display: grid !important;
-        grid-template-columns: 1fr 1fr auto !important;
+        width: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
         gap: 6px !important;
+      }
+      .admin-header .header-actions #btn-publish,
+      .admin-header .header-actions .btn-save-github {
+        display: none !important;
       }
       .header-actions .btn {
         padding: 6px 10px !important;
@@ -826,14 +832,19 @@
 
       /* Modals on Mobile */
       .modal-box {
-        padding: 20px 16px !important;
-        max-height: 92vh !important;
+        padding: 20px 16px 0 16px !important;
+        max-height: 90dvh !important;
         border-radius: 20px !important;
       }
       .modal-head h3 {
         font-size: 1.1rem !important;
       }
       .modal-foot {
+        position: sticky !important;
+        bottom: 0 !important;
+        background: #FFFFFF !important;
+        z-index: 5 !important;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important;
         flex-direction: column-reverse !important;
         width: 100% !important;
         gap: 8px !important;
@@ -932,7 +943,7 @@
       }
 
       /* Sticky Bottom Quick Save Bar for Mobile Admin */
-      #dashboard-view .admin-mobile-save-bar {
+      #view-dashboard .admin-mobile-save-bar {
         position: fixed;
         bottom: calc(10px + env(safe-area-inset-bottom, 0px));
         left: 12px;
@@ -949,7 +960,7 @@
         box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
       }
 
-      #dashboard-view .admin-mobile-save-bar .btn {
+      #view-dashboard .admin-mobile-save-bar .btn {
         flex: 1;
         min-height: 42px;
         justify-content: center;
